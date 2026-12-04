@@ -757,7 +757,7 @@ function JobFilters({
       getInitialRange(minSalary, maxSalary, SALARY_LIMIT)
     );
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+ 
     setExperienceRange(
       getInitialRange(
         minExperience,
