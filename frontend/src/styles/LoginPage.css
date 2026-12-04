@@ -1,0 +1,596 @@
+/* =========================================
+   LOGIN PAGE
+   Uses the tokens from index.css.
+   Phones: intro on top, card, benefits below.
+   Desktop (>= 992px): intro + benefits left,
+   card right.
+========================================= */
+
+.login-page {
+  min-height: calc(100vh - var(--th-public-nav-height, 0px));
+  min-height: calc(100dvh - var(--th-public-nav-height, 0px));
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 5vw, 64px) 0;
+  background:
+    radial-gradient(
+      55% 45% at 15% 0%,
+      var(--th-primary-soft) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 95% 100%,
+      var(--th-purple-soft) 0%,
+      transparent 70%
+    ),
+    var(--th-workspace-bg);
+}
+
+/* =========================================
+   INTRO (left on desktop, on top on phones)
+========================================= */
+
+.login-intro {
+  text-align: center;
+}
+
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(14px, 3vw, 24px);
+  color: var(--th-heading);
+  text-decoration: none;
+}
+
+.login-brand:hover {
+  color: var(--th-heading);
+}
+
+.login-brand-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  color: var(--th-on-primary);
+  background: var(--th-primary-gradient);
+  border-radius: var(--th-radius-md);
+  box-shadow: var(--th-primary-shadow);
+}
+
+.login-brand-name {
+  font-family: var(--th-font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.login-brand-name span {
+  color: var(--th-primary);
+}
+
+.login-title {
+  margin-bottom: 12px;
+  font-size: clamp(1.65rem, 1.1rem + 2.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.login-lead {
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: var(--th-fs-base);
+  line-height: 1.65;
+  color: var(--th-text);
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.login-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+}
+
+.login-benefit-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: var(--th-primary);
+  background: var(--th-primary-soft);
+  border-radius: var(--th-radius-md);
+}
+
+.login-benefit-title {
+  margin: 0 0 2px;
+  font-family: var(--th-font-heading);
+  font-size: var(--th-fs-base);
+  font-weight: 700;
+  color: var(--th-heading);
+}
+
+.login-benefit-text {
+  margin: 0;
+  font-size: var(--th-fs-sm);
+  line-height: 1.55;
+  color: var(--th-text);
+}
+
+/* desktop: benefits sit under the intro text */
+.login-benefits-desktop {
+  display: none;
+  margin-top: 28px;
+  gap: 18px;
+}
+
+/* phones/tablets: benefits sit below the card as soft cards */
+.login-benefits-mobile {
+  margin-top: 20px;
+}
+
+.login-benefits-mobile .login-benefit {
+  padding: 14px;
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-lg);
+  box-shadow: var(--th-shadow-sm);
+}
+
+@media (min-width: 992px) {
+  .login-intro {
+    padding-right: clamp(0px, 3vw, 40px);
+    text-align: left;
+  }
+
+  .login-lead {
+    margin: 0;
+    font-size: var(--th-fs-lg);
+  }
+
+  .login-benefits-desktop {
+    display: flex;
+  }
+
+  .login-benefits-mobile {
+    display: none;
+  }
+}
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.login-card-wrap {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.login-card {
+  padding: clamp(20px, 4vw, 40px);
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-xl);
+  box-shadow: var(--th-shadow-md);
+  outline: none;
+  /* keeps the card clear of the sticky navbar when scrolled into view */
+  scroll-margin-top: calc(var(--th-public-nav-height, 76px) + 12px);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.login-card:focus-within {
+  border-color: var(--th-primary-border);
+}
+
+/* Short pulse when the user lands on the page */
+.login-card.is-highlighted {
+  animation: login-card-pulse 1.5s ease-out 1;
+}
+
+@keyframes login-card-pulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(113, 133, 255, 0.45),
+      var(--th-shadow-md);
+    border-color: var(--th-primary);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 12px rgba(113, 133, 255, 0),
+      var(--th-shadow-md);
+    border-color: var(--th-primary);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(113, 133, 255, 0),
+      var(--th-shadow-md);
+  }
+}
+
+.login-card-header {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  text-align: center;
+}
+
+.login-card-title {
+  margin: 0 0 6px;
+  font-size: var(--th-fs-h3);
+  font-weight: 800;
+}
+
+.login-card-subtitle {
+  margin: 0;
+  font-size: var(--th-fs-base);
+  color: var(--th-text);
+}
+
+/* ---------- Form ---------- */
+
+.login-form .form-label {
+  margin-bottom: 6px;
+  font-size: var(--th-fs-sm);
+  color: var(--th-heading);
+}
+
+.login-form .form-control-lg,
+.login-form .input-group-lg > .form-control,
+.login-form .input-group-lg > .btn {
+  font-size: var(--th-fs-base);
+}
+
+/* password row never wraps, even on very small phones */
+.login-form .input-group {
+  flex-wrap: nowrap;
+}
+
+.login-form .input-group > .form-control {
+  min-width: 0;
+  flex: 1 1 auto;
+  width: 1%;
+}
+
+.login-form .input-group > .btn {
+  flex: 0 0 auto;
+  min-width: var(--th-touch-target, 44px);
+  color: var(--th-text);
+  border-color: var(--bs-border-color);
+}
+
+.login-form .input-group > .btn:hover {
+  color: var(--th-primary);
+  background: var(--th-primary-soft);
+  border-color: var(--th-primary-border);
+}
+
+.login-submit {
+  min-height: 52px;
+  font-weight: 600;
+}
+
+/* ---------- Divider + role links ---------- */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(18px, 3vw, 26px) 0 16px;
+  font-size: var(--th-fs-sm);
+  color: var(--th-muted);
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--th-border);
+}
+
+.login-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.login-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  color: var(--th-heading);
+  text-decoration: none;
+  background: var(--th-surface-soft);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-md);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.login-role:hover,
+.login-role:focus-visible {
+  color: var(--th-heading);
+  background: var(--th-primary-soft);
+  border-color: var(--th-primary-border);
+}
+
+.login-role-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--th-primary);
+  background: var(--th-surface);
+  border-radius: var(--th-radius-sm);
+}
+
+.login-role-text {
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.login-role-title {
+  display: block;
+  font-size: var(--th-fs-sm);
+  font-weight: 650;
+}
+
+.login-role-sub {
+  display: block;
+  overflow: hidden;
+  font-size: var(--th-fs-xs);
+  color: var(--th-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 359.98px) {
+  .login-roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.login-footnote {
+  margin: 18px 0 0;
+  font-size: var(--th-fs-xs);
+  text-align: center;
+  color: var(--th-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card.is-highlighted {
+    animation: none;
+    border-color: var(--th-primary);
+  }
+}
+
+
+/* =========================================
+   APPLICANT REGISTRATION PAGE
+   Reuses Login page design and components.
+========================================= */
+
+.applicant-registration-page {
+  /* Keep the same background and spacing as Login */
+}
+
+/* ---------- Registration intro ---------- */
+
+.applicant-registration-intro {
+  min-width: 0;
+}
+
+.applicant-registration-intro .login-title {
+  max-width: 600px;
+}
+
+/* ---------- Registration card ---------- */
+
+.applicant-registration-card {
+  width: 100%;
+}
+
+/* ---------- Registration form ---------- */
+
+.applicant-registration-form {
+  width: 100%;
+}
+
+.applicant-registration-form .form-control {
+  min-width: 0;
+}
+
+.applicant-registration-form .input-group {
+  flex-wrap: nowrap;
+}
+
+.applicant-registration-form .input-group > .form-control {
+  min-width: 0;
+  flex: 1 1 auto;
+  width: 1%;
+}
+
+.applicant-registration-form .input-group > .btn {
+  flex: 0 0 auto;
+  min-width: var(--th-touch-target, 44px);
+}
+
+.applicant-password-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--th-fs-xs);
+  line-height: 1.5;
+  color: var(--th-muted);
+}
+
+/* ---------- Registration links ---------- */
+
+.applicant-registration-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.applicant-registration-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  color: var(--th-heading);
+  text-decoration: none;
+  background: var(--th-surface-soft);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-md);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.applicant-registration-link:hover,
+.applicant-registration-link:focus-visible {
+  color: var(--th-heading);
+  background: var(--th-primary-soft);
+  border-color: var(--th-primary-border);
+}
+
+.applicant-registration-link:focus-visible {
+  outline: 2px solid var(--th-primary);
+  outline-offset: 2px;
+}
+
+.applicant-registration-link-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: var(--th-primary);
+  background: var(--th-surface);
+  border-radius: var(--th-radius-sm);
+}
+
+.applicant-registration-link-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.applicant-registration-link-title {
+  font-size: var(--th-fs-sm);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.applicant-registration-link-sub {
+  margin-top: 2px;
+  font-size: var(--th-fs-xs);
+  color: var(--th-muted);
+  overflow-wrap: anywhere;
+}
+
+.applicant-registration-link-arrow {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--th-muted);
+}
+
+/* ---------- Benefits text alignment ---------- */
+
+.login-benefit-content {
+  min-width: 0;
+}
+
+/* ---------- Responsive adjustments ---------- */
+
+@media (max-width: 575.98px) {
+  .applicant-registration-page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .applicant-registration-intro .login-title {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    line-height: 1.2;
+  }
+
+  .applicant-registration-intro .login-lead {
+    font-size: var(--th-fs-base);
+  }
+
+  .applicant-registration-card {
+    padding: 20px;
+  }
+
+  .applicant-registration-card .login-card-header {
+    margin-bottom: 22px;
+  }
+
+  .applicant-registration-form .form-control,
+  .applicant-registration-form .input-group > .btn {
+    font-size: 16px;
+  }
+
+  .applicant-registration-link {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .applicant-registration-link-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Very small phones */
+
+@media (max-width: 359.98px) {
+  .applicant-registration-card {
+    padding: 16px;
+  }
+
+  .applicant-registration-card .login-card-title {
+    font-size: 1.35rem;
+  }
+
+  .applicant-registration-link-sub {
+    font-size: 0.7rem;
+  }
+
+  .applicant-registration-link-arrow {
+    display: none;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .applicant-registration-link {
+    transition: none;
+  }
+}

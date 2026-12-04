@@ -1,5 +1,3 @@
- 
-
 import {
   createJobSchema,
   updateJobSchema,
@@ -18,6 +16,7 @@ import {
   getFeaturedJobs as getFeaturedJobsService,
   getRecentJobs as getRecentJobsService,
   getSimilarJobs as getSimilarJobsService,
+    getJobSearchSuggestions as getJobSearchSuggestionsService,
 } from "../services/job.service.js";
 
 // POST: Create a job
@@ -215,6 +214,31 @@ export const getSimilarJobs = async (req, res, next) => {
       success: true,
       message: "Similar jobs fetched successfully.",
       data: { jobs },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+// GET: Search suggestions for job titles and locations.
+export const getJobSearchSuggestions = async (req, res, next) => {
+  try {
+    const search = String(req.query.q || "").trim();
+
+    if (search.length < 2 || search.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: "Search query must contain between 2 and 100 characters.",
+      });
+    }
+
+    const suggestions = await getJobSearchSuggestionsService(search);
+
+    return res.status(200).json({
+      success: true,
+      message: "Search suggestions fetched successfully",
+      data: suggestions,
     });
   } catch (error) {
     next(error);

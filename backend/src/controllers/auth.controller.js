@@ -29,16 +29,7 @@ const handleRegistration = async (req, res, next, schema, role) => {
       throw error;
     }
 
-    // Register user with the role assigned by the server
-    // const user = await registerUser(validation.data, role);
-
-    // return res.status(201).json({
-    //   success: true,
-    //   message: `${role.toLowerCase()} account registered successfully`,
-    //   data: {
-    //     user,
-    //   },
-    // });
+  
     const result = await registerUser(validation.data, role);
 
 // Set refresh token in HttpOnly cookie
@@ -99,12 +90,7 @@ return res.status(200).json({
     accessToken: result.accessToken,
   },
 });
-
-    // return res.status(200).json({
-    //   success: true,
-    //   message: "Login successful",
-    //   data: result,
-    // });
+ 
   } catch (error) {
     next(error);
   }

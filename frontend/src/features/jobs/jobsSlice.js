@@ -6,6 +6,7 @@ import {
   fetchFeaturedJobsThunk,
   fetchRecentJobsThunk,
   fetchJobsThunk,
+  fetchJobSearchSuggestionsThunk,
   fetchJobDetailsThunk,
   fetchSimilarJobsThunk,
 } from "./jobsThunks";
@@ -35,6 +36,17 @@ const initialState = {
   isJobDetailsLoading: false,
   jobDetailsError: null,
 
+
+   // Job search suggestions
+  searchSuggestions: {
+    titles: [],
+    locations: [],
+  },
+  isSuggestionsLoading: false,
+  suggestionsError: null,
+  currentSuggestionsRequestId: null,
+
+  
   // Similar jobs
   similarJobs: [],
   isSimilarJobsLoading: false,
@@ -58,6 +70,15 @@ const jobsSlice = createSlice({
       state.searchResults = [];
       state.pagination = null;
       state.searchError = null;
+    },
+
+     clearJobSearchSuggestions: (state) => {
+      state.searchSuggestions = {
+        titles: [],
+        locations: [],
+      };
+      state.suggestionsError = null;
+      state.currentSuggestionsRequestId = null;
     },
 
     clearJobDetails: (state) => {
@@ -153,6 +174,45 @@ const jobsSlice = createSlice({
   state.searchError =
     action.payload || "Unable to load jobs. Please try again.";
 })
+
+   // Job search suggestions
+      .addCase(fetchJobSearchSuggestionsThunk.pending, (state, action) => {
+        state.isSuggestionsLoading = true;
+        state.suggestionsError = null;
+        state.currentSuggestionsRequestId = action.meta.requestId;
+      })
+      .addCase(fetchJobSearchSuggestionsThunk.fulfilled, (state, action) => {
+        // Ignore outdated suggestions responses.
+        if (
+          state.currentSuggestionsRequestId !== action.meta.requestId
+        ) {
+          return;
+        }
+
+        state.isSuggestionsLoading = false;
+        state.currentSuggestionsRequestId = null;
+
+        state.searchSuggestions = {
+          titles: action.payload.data?.titles || [],
+          locations: action.payload.data?.locations || [],
+        };
+      })
+      .addCase(fetchJobSearchSuggestionsThunk.rejected, (state, action) => {
+        // Ignore outdated suggestions errors.
+        if (
+          state.currentSuggestionsRequestId !== action.meta.requestId
+        ) {
+          return;
+        }
+
+        state.isSuggestionsLoading = false;
+        state.currentSuggestionsRequestId = null;
+
+        state.suggestionsError =
+          action.payload || "Unable to load search suggestions.";
+      })
+
+
       // Single job details
       .addCase(fetchJobDetailsThunk.pending, (state) => {
         state.isJobDetailsLoading = true;
@@ -192,6 +252,7 @@ const jobsSlice = createSlice({
 export const {
   clearJobsErrors,
   clearSearchResults,
+    clearJobSearchSuggestions,
   clearJobDetails,
   clearSimilarJobs,
 } = jobsSlice.actions;

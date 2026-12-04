@@ -1,0 +1,1076 @@
+ 
+/* =========================================
+   TALENTHUB - REUSABLE AI CHAT INTERFACE
+   Compact ChatGPT-inspired layout
+========================================= */
+
+.ai-chat-interface {
+  --ai-primary: var(--th-primary, #7185ff);
+  --ai-heading: var(--th-heading, #172033);
+  --ai-text: var(--th-text, #475569);
+  --ai-muted: var(--th-muted, #64748b);
+  --ai-border: var(--th-border, #e8eaf0);
+  --ai-surface: var(--th-surface, #ffffff);
+  --ai-soft: var(--th-surface-soft, #f8f9fc);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: clamp(540px, 76vh, 850px);
+  overflow: hidden;
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: 18px;
+  box-shadow: 0 5px 24px rgba(15, 23, 42, 0.055);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ai-chat-header {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 0.9fr)
+    minmax(300px, 1.5fr)
+    auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px;
+  overflow: visible;
+  background: var(--ai-surface);
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.ai-chat-assistant-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ai-chat-avatar,
+.ai-chat-message-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: #ffffff;
+  background: var(--ai-primary);
+  border-radius: 13px;
+}
+
+.ai-chat-avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+}
+
+.ai-chat-assistant-name {
+  margin: 0 0 2px;
+  color: var(--ai-heading);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ai-chat-assistant-description {
+  margin: 0;
+  color: var(--ai-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.ai-chat-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--ai-muted);
+  font-size: 0.67rem;
+}
+
+.ai-chat-status-dot {
+  width: 7px;
+  height: 7px;
+  background: #16a36a;
+  border-radius: 50%;
+}
+
+/* =========================================
+   HEADER JOB SELECTOR
+========================================= */
+
+.ai-chat-header-content {
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-chat-job-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-chat-job-selector .interview-job-label {
+  display: block;
+  margin: 0;
+  color: var(--ai-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ai-chat-job-selector .interview-job-dropdown {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-chat-job-selector .interview-job-input-group {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  height: 37px;
+}
+
+.ai-chat-job-selector .interview-job-input-group .input-group-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  color: var(--ai-muted);
+  background: var(--ai-soft);
+  border-color: var(--ai-border);
+  border-radius: 8px 0 0 8px;
+  font-size: 0.8rem;
+}
+
+.ai-chat-job-selector .interview-job-input-group .form-control {
+  min-width: 0;
+  height: 37px;
+  padding: 7px 10px;
+  color: var(--ai-heading);
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  box-shadow: none;
+  font-size: 0.76rem;
+}
+
+.ai-chat-job-selector .interview-job-input-group .form-control:focus {
+  position: relative;
+  z-index: 1;
+  border-color: var(--ai-primary);
+  box-shadow: 0 0 0 2px rgba(113, 133, 255, 0.1);
+}
+
+.ai-chat-job-selector .interview-job-input-group .form-control::placeholder {
+  color: #929bad;
+}
+
+.ai-chat-job-selector .interview-job-clear-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+  color: var(--ai-muted);
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.7rem;
+}
+
+.ai-chat-job-selector .interview-job-clear-search:hover {
+  color: #dc3545;
+  background: var(--ai-soft);
+}
+
+/* =========================================
+   JOB SEARCH DROPDOWN
+========================================= */
+
+.ai-chat-job-selector .interview-job-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  max-height: 260px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.13);
+}
+
+.ai-chat-job-selector .interview-job-feedback {
+  padding: 13px;
+  color: var(--ai-muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.ai-chat-job-selector .interview-job-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  border: 0;
+  border-bottom: 1px solid var(--ai-border);
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.ai-chat-job-selector .interview-job-option:last-child {
+  border-bottom: 0;
+}
+
+.ai-chat-job-selector .interview-job-option:hover,
+.ai-chat-job-selector .interview-job-option.is-selected {
+  background: var(--th-primary-soft, #f4f5ff);
+}
+
+.ai-chat-job-selector .interview-job-option-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ai-chat-job-selector .interview-job-option-info strong {
+  overflow: hidden;
+  color: var(--ai-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-job-selector .interview-job-option-info small {
+  overflow: hidden;
+  color: var(--ai-muted);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-job-selector .interview-job-option > i {
+  flex-shrink: 0;
+  color: var(--ai-primary);
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   SELECTED JOB - COMPACT TRIGGER
+========================================= */
+
+.ai-chat-job-selector .interview-selected-job-preview {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-chat-job-selector .interview-selected-job-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 7px 11px;
+  color: var(--ai-heading);
+  background: var(--ai-soft);
+  border: 1px solid var(--ai-border);
+  border-radius: 8px;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ai-chat-job-selector .interview-selected-job-trigger:hover {
+  background: var(--th-primary-soft, #f4f5ff);
+  border-color: var(--ai-primary);
+}
+
+.ai-chat-job-selector .interview-selected-job-trigger:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
+
+.ai-chat-job-selector .interview-selected-job-trigger-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ai-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-job-selector .interview-selected-job-chevron {
+  flex-shrink: 0;
+  color: var(--ai-muted);
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.ai-chat-job-selector
+  .interview-selected-job-preview:hover
+  .interview-selected-job-chevron,
+.ai-chat-job-selector
+  .interview-selected-job-preview:focus-within
+  .interview-selected-job-chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   SELECTED JOB - FLOATING DETAILS PREVIEW
+========================================= */
+
+.ai-chat-job-selector .interview-selected-job-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: min(420px, calc(100vw - 40px));
+  max-width: 100%;
+  padding: 14px 15px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: 11px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  transform: translateY(5px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s ease;
+}
+
+.ai-chat-job-selector
+  .interview-selected-job-preview:hover
+  .interview-selected-job-tooltip,
+.ai-chat-job-selector
+  .interview-selected-job-preview:focus-within
+  .interview-selected-job-tooltip {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.ai-chat-job-selector .interview-selected-job-tooltip-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: var(--ai-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.ai-chat-job-selector .interview-selected-job-tooltip-title {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--ai-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ai-chat-job-selector .interview-selected-job-tooltip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+.ai-chat-job-selector .interview-selected-job-tooltip-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ai-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.ai-chat-job-selector .interview-selected-job-tooltip-meta i {
+  flex-shrink: 0;
+  color: var(--ai-primary);
+}
+
+.ai-chat-job-selector .interview-no-job-selected {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 9px;
+  color: var(--ai-muted);
+  background: var(--ai-soft);
+  border: 1px solid var(--ai-border);
+  border-radius: 8px;
+  font-size: 0.69rem;
+  line-height: 1.4;
+}
+
+.ai-chat-job-selector .interview-no-job-selected i {
+  flex-shrink: 0;
+  color: var(--ai-primary);
+}
+
+/* =========================================
+   CLEAR CHAT BUTTON
+========================================= */
+
+.ai-chat-clear-button {
+  display: inline-flex;
+  align-self: center;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 37px;
+  margin-top: 24px;
+  padding: 7px 12px;
+  color: #dc3545;
+  background: transparent;
+  border: 1px solid #f0c9ce;
+  border-radius: 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.ai-chat-clear-button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.ai-chat-clear-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ai-chat-clear-button:focus-visible,
+.ai-chat-suggestion:focus-visible,
+.ai-chat-send-button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MESSAGE AREA
+========================================= */
+
+.ai-chat-messages {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 22px clamp(14px, 3vw, 34px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--ai-surface);
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+.ai-chat-messages::-webkit-scrollbar {
+  width: 7px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb {
+  background: #d7dce6;
+  border-radius: 20px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #aeb7c7;
+}
+
+.ai-chat-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.ai-chat-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 25px 12px;
+  text-align: center;
+}
+
+.ai-chat-empty-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 19px;
+  place-items: center;
+  color: var(--ai-primary);
+  background: var(--th-primary-soft, #eef0ff);
+  border-radius: 20px;
+  font-size: 1.8rem;
+}
+
+.ai-chat-empty-state h5 {
+  margin-bottom: 9px;
+  color: var(--ai-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ai-chat-empty-state > p {
+  max-width: 440px;
+  margin-bottom: 0;
+  color: var(--ai-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SUGGESTIONS
+========================================= */
+
+.ai-chat-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.ai-chat-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 65px;
+  padding: 13px 15px;
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ai-chat-suggestion span {
+  min-width: 0;
+}
+
+.ai-chat-suggestion i {
+  flex-shrink: 0;
+  color: var(--ai-primary);
+}
+
+.ai-chat-suggestion:hover:not(:disabled) {
+  background: var(--th-primary-soft, #f4f5ff);
+  border-color: var(--ai-primary);
+  transform: translateY(-2px);
+}
+
+.ai-chat-suggestion:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* =========================================
+   MESSAGE ROWS
+========================================= */
+
+.ai-chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.ai-chat-message-user {
+  justify-content: flex-end;
+}
+
+.ai-chat-message-assistant {
+  justify-content: flex-start;
+}
+
+.ai-chat-message-avatar {
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.ai-chat-message-content {
+  min-width: 0;
+  max-width: min(88%, 790px);
+}
+
+.ai-chat-message-assistant .ai-chat-message-content {
+  flex: 1 1 auto;
+  max-width: min(88%, 790px);
+}
+
+.ai-chat-message-user .ai-chat-message-content {
+  max-width: min(78%, 650px);
+}
+
+.ai-chat-message-author {
+  margin-bottom: 7px;
+  color: var(--ai-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   USER MESSAGE
+========================================= */
+
+.ai-chat-user-text {
+  padding: 12px 16px;
+  color: #ffffff;
+  background: var(--ai-primary);
+  border-radius: 17px 17px 4px 17px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   THINKING INDICATOR
+========================================= */
+
+.ai-chat-thinking {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  color: var(--ai-muted);
+}
+
+.ai-chat-thinking > span {
+  width: 7px;
+  height: 7px;
+  background: var(--ai-primary);
+  border-radius: 50%;
+  animation: ai-chat-pulse 1.2s infinite ease-in-out;
+}
+
+.ai-chat-thinking > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ai-chat-thinking > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.ai-chat-thinking small {
+  margin-left: 7px;
+  font-size: 0.78rem;
+}
+
+@keyframes ai-chat-pulse {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.ai-chat-error-area {
+  padding: 10px 20px 0;
+  background: var(--ai-surface);
+}
+
+.ai-chat-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  color: #a52834;
+  background: #fff1f2;
+  border: 1px solid #f5c2c7;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ai-chat-error i {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* =========================================
+   COMPOSER / INPUT
+========================================= */
+
+.ai-chat-composer {
+  flex-shrink: 0;
+  padding: 12px 20px 10px;
+  background: var(--ai-surface);
+  border-top: 1px solid var(--ai-border);
+}
+
+.ai-chat-composer form {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ai-chat-input-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 11px 10px 16px;
+  background: var(--ai-surface);
+  border: 1px solid #dce1eb;
+  border-radius: 15px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ai-chat-input-box:focus-within {
+  border-color: var(--ai-primary);
+  box-shadow: 0 0 0 3px rgba(113, 133, 255, 0.1);
+}
+
+.ai-chat-textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-height: 160px;
+  min-height: 30px;
+  padding: 5px 0;
+  color: var(--ai-heading);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: none;
+}
+
+.ai-chat-textarea::placeholder {
+  color: #929bad;
+}
+
+.ai-chat-textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ai-chat-send-button {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: #ffffff;
+  background: var(--ai-primary);
+  border: 0;
+  border-radius: 11px;
+  font-size: 1.25rem;
+  transition: 0.2s ease;
+}
+
+.ai-chat-send-button:hover:not(:disabled) {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+.ai-chat-send-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ai-chat-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--ai-muted);
+  font-size: 0.69rem;
+}
+
+.ai-chat-composer-footer span {
+  min-width: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  .ai-chat-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 12px 16px;
+  }
+
+  .ai-chat-assistant-info {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ai-chat-clear-button {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .ai-chat-header-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .ai-chat-job-selector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-chat-messages {
+    padding: 20px 16px;
+  }
+
+  .ai-chat-composer {
+    padding: 12px 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .ai-chat-interface {
+    height: 72vh;
+    min-height: 490px;
+    max-height: 720px;
+    border-radius: 13px;
+  }
+
+  .ai-chat-header {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .ai-chat-assistant-info {
+    gap: 9px;
+  }
+
+  .ai-chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  .ai-chat-assistant-name {
+    font-size: 0.84rem;
+  }
+
+  .ai-chat-assistant-description {
+    font-size: 0.68rem;
+  }
+
+  .ai-chat-status {
+    font-size: 0.63rem;
+  }
+
+  .ai-chat-clear-button {
+    min-height: 34px;
+    margin-top: 0;
+    padding: 7px 9px;
+    font-size: 0.7rem;
+  }
+
+  .ai-chat-clear-button span {
+    display: none;
+  }
+
+  .ai-chat-job-selector .interview-job-input-group,
+  .ai-chat-job-selector .interview-job-input-group .form-control {
+    height: 36px;
+  }
+
+  .ai-chat-job-selector .interview-selected-job-trigger {
+    min-height: 37px;
+    padding: 7px 9px;
+  }
+
+  .ai-chat-job-selector .interview-selected-job-trigger-title {
+    font-size: 0.74rem;
+  }
+
+  .ai-chat-job-selector .interview-selected-job-tooltip {
+    width: min(360px, calc(100vw - 44px));
+  }
+
+  .ai-chat-job-selector .interview-selected-job-tooltip-meta {
+    gap: 7px 10px;
+  }
+
+  .ai-chat-messages {
+    padding: 17px 11px;
+  }
+
+  .ai-chat-message-list {
+    gap: 20px;
+  }
+
+  .ai-chat-message {
+    gap: 8px;
+  }
+
+  .ai-chat-message-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  .ai-chat-message-content,
+  .ai-chat-message-assistant .ai-chat-message-content {
+    max-width: calc(100% - 36px);
+  }
+
+  .ai-chat-message-user .ai-chat-message-content {
+    max-width: 88%;
+  }
+
+  .ai-chat-user-text {
+    padding: 10px 13px;
+    font-size: 0.85rem;
+  }
+
+  .ai-chat-suggestions {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .ai-chat-suggestion {
+    min-height: 54px;
+    padding: 10px 12px;
+    font-size: 0.76rem;
+  }
+
+  .ai-chat-composer {
+    padding: 10px 11px;
+  }
+
+  .ai-chat-input-box {
+    gap: 7px;
+    padding: 8px 8px 8px 12px;
+    border-radius: 12px;
+  }
+
+  .ai-chat-textarea {
+    font-size: 0.85rem;
+  }
+
+  .ai-chat-send-button {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+  }
+
+  .ai-chat-composer-footer {
+    font-size: 0.63rem;
+  }
+
+  .ai-chat-error-area {
+    padding: 9px 11px 0;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-chat-interface *,
+  .ai-chat-interface *::before,
+  .ai-chat-interface *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   INTERVIEW CHAT CONTAINER
+========================================= */
+
+.interview-chat-container {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+}

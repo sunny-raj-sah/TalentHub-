@@ -1,3 +1,4 @@
+ 
 
 function JobSalaryFields({ salary, setSalary, errors = {} }) {
   const handleChange = (event) => {
@@ -56,23 +57,17 @@ function JobSalaryFields({ salary, setSalary, errors = {} }) {
           <label htmlFor="salaryCurrency" className="form-label">
             Currency
           </label>
-          <input
-            id="salaryCurrency"
-            type="text"
-            name="currency"
-            className={`form-control ${errors.currency ? "is-invalid" : ""}`}
-            placeholder="INR"
-            maxLength={3}
-            value={salary.currency}
-            onChange={(event) =>
-              handleChange({
-                target: {
-                  name: "currency",
-                  value: event.target.value.toUpperCase(),
-                },
-              })
-            }
-          />
+           
+            <select
+    id="salaryCurrency"
+    name="currency"
+    className={`form-select ${errors.currency ? "is-invalid" : ""}`}
+    value="INR"
+    onChange={handleChange}
+  >
+    <option value="INR">INR (₹ - Indian Rupee)</option>
+  </select>
+
           {errors.currency && (
             <div className="invalid-feedback">{errors.currency}</div>
           )}

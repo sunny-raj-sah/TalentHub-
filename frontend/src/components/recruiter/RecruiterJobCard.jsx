@@ -39,6 +39,7 @@ const formatDate = (date) => {
 
 function RecruiterJobCard({
   job,
+   cardRef,
   onArchive,
   onRestore,
   onDelete,
@@ -49,7 +50,10 @@ function RecruiterJobCard({
   const isActive = job.status === "ACTIVE";
 
   return (
-    <div className="card border-0 shadow-sm mb-3">
+    <div 
+      ref={cardRef}
+    className="card border-0 shadow-sm mb-3"
+     tabIndex="-1">
       <div className="card-body p-4">
         <div className="d-flex flex-column flex-md-row justify-content-between gap-3">
           <div className="flex-grow-1">

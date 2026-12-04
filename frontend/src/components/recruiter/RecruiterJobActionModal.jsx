@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 
 const actionConfig = {
   archive: {
@@ -40,6 +41,14 @@ function RecruiterJobActionModal({
   onClose,
   onConfirm,
 }) {
+    const modalRef = useRef(null);
+
+      useEffect(() => {
+    if (job && actionType) {
+      modalRef.current?.focus();
+    }
+  }, [job, actionType]);
+
   if (!job || !actionType) return null;
 
   const config = actionConfig[actionType];
@@ -56,7 +65,11 @@ function RecruiterJobActionModal({
         aria-labelledby="jobActionModalTitle"
       >
         <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content border-0 shadow">
+          <div 
+           ref={modalRef}
+           className="modal-content border-0 shadow"
+            tabIndex="-1"
+            >
             <div className="modal-header">
               <h5
                 className="modal-title fw-semibold"

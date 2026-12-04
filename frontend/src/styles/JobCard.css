@@ -1,0 +1,360 @@
+ /* =========================================
+   JOB CARD
+   Same structure and spacing on every card,
+   whatever the content length or screen size.
+   Uses the tokens from index.css (hover lift
+   for mouse devices is defined there).
+========================================= */
+
+.job-card {
+  position: relative; /* for the stretched link */
+  height: 100%;
+  min-width: 0;
+  border-radius: var(--th-radius-xl);
+  /* lets the footer react to the CARD width, not the screen width */
+  container-type: inline-size;
+  container-name: job-card;
+}
+
+.job-card:focus-within {
+  border-color: var(--th-primary-border);
+  box-shadow: var(--th-shadow-md);
+}
+
+.job-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* padding comes from .card-body (fluid, from index.css) */
+}
+
+/* =========================================
+   HEADER: company + date + featured
+========================================= */
+
+.job-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.job-card-company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.job-card-logo {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  font-family: var(--th-font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--th-primary);
+  background: var(--th-primary-soft);
+  border-radius: var(--th-radius-md);
+}
+
+.job-card-company-info {
+  min-width: 0;
+}
+
+.job-card-company-name {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--th-fs-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--th-heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-card-date {
+  display: block;
+  font-size: var(--th-fs-xs);
+  color: var(--th-muted);
+}
+
+.job-card-featured {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  font-size: var(--th-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--th-primary);
+  background: var(--th-primary-soft);
+  border-radius: 999px;
+}
+
+/* =========================================
+   TITLE (always reserves two lines)
+========================================= */
+
+.job-card-title {
+  margin: 0 0 10px;
+  font-size: var(--th-fs-h5);
+  font-weight: 700;
+  line-height: 1.35;
+  min-height: calc(1.35em * 2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.job-card-title a {
+  color: var(--th-heading);
+  transition: color 0.2s ease;
+}
+
+.job-card-title a:hover,
+.job-card-title a:focus-visible {
+  color: var(--th-primary);
+}
+
+/* Makes the whole card tappable (View Job and See more stay separate) */
+.job-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* =========================================
+   META: location + experience (one line each)
+========================================= */
+
+.job-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.job-card-meta li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--th-fs-sm);
+  color: var(--th-text);
+}
+
+.job-card-meta i {
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+  color: var(--th-muted);
+}
+
+.job-card-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   TAGS (employment type + work mode)
+   The row keeps its height even when empty.
+========================================= */
+
+.job-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+
+.job-card-tag,
+.job-card-skill,
+.job-card-more {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 10px;
+  font-size: var(--th-fs-xs);
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.job-card-tag {
+  color: var(--th-text);
+  background: var(--th-surface-soft);
+  border: 1px solid var(--th-border);
+}
+
+/* =========================================
+   SKILLS
+   Collapsed: ONE fixed row on every card
+   (long names are shortened with "...").
+   Expanded: all skills wrap onto more rows.
+========================================= */
+
+.job-card-skills {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin-bottom: 16px;
+}
+
+.job-card-skills.is-expanded {
+  flex-wrap: wrap;
+}
+
+.job-card-skill {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--th-primary);
+  background: var(--th-primary-soft);
+}
+
+.job-card-skills-empty {
+  font-size: var(--th-fs-xs);
+  color: var(--th-muted);
+}
+
+/* "+N more" / "Show less" button */
+.job-card-more {
+  position: relative;
+  z-index: 2; /* above the stretched title link */
+  flex: 0 0 auto;
+  color: var(--th-primary);
+  background: transparent;
+  border: 1px solid var(--th-primary-border);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.job-card-more:hover {
+  background: var(--th-primary-soft);
+}
+
+.job-card-more:focus-visible {
+  outline: 2px solid var(--th-primary);
+  outline-offset: 2px;
+}
+
+/* easier to tap on touch screens without making the pill look big */
+@media (pointer: coarse) {
+  .job-card-more {
+    padding: 7px 12px;
+  }
+}
+
+/* =========================================
+   FOOTER: salary + button (always at the bottom)
+   Default: one row, salary left, button right.
+========================================= */
+
+.job-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--th-border);
+}
+
+.job-card-salary {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.job-card-salary-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--th-fs-xs);
+  color: var(--th-muted);
+}
+
+.job-card-salary-value {
+  display: block;
+  font-size: var(--th-fs-sm);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--th-heading);
+  overflow-wrap: anywhere;
+}
+
+.job-card-salary-value.is-muted {
+  font-weight: 500;
+  color: var(--th-muted);
+}
+
+.job-card-button {
+  position: relative;
+  z-index: 2; /* above the stretched title link */
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .job-card-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Only when the CARD is really narrow (not enough room for both):
+   stack them tightly with the button full width. */
+@container job-card (max-width: 290px) {
+  .job-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .job-card-button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
+@media (max-width: 575.98px) {
+  .job-card-logo {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .job-card-footer {
+    gap: 10px;
+  }
+
+  .job-card-button {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

@@ -6,6 +6,7 @@ import {
   getRecentJobs,
   getJobs,
   getJobById, getSimilarJobs,
+   getJobSearchSuggestions,
 } from "../../api/jobs.api";
 
 const getErrorMessage = (error) => {
@@ -68,6 +69,21 @@ export const fetchJobsThunk = createAsyncThunk(
     }
   }
 );
+
+
+// Fetch debounced job-title and location suggestions.
+export const fetchJobSearchSuggestionsThunk = createAsyncThunk(
+  "jobs/fetchJobSearchSuggestions",
+  async (query, { rejectWithValue }) => {
+    try {
+      return await getJobSearchSuggestions(query);
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
+    }
+  }
+);
+
+
 export const fetchJobDetailsThunk = createAsyncThunk(
   "jobs/fetchJobDetails",
   async (jobId, { rejectWithValue }) => {

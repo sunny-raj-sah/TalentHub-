@@ -1,0 +1,441 @@
+
+/* =========================================
+   TALENTHUB - AI INTERVIEW PREPARATION
+   Compact and responsive page layout
+========================================= */
+
+.interview-preparation-page {
+  --interview-primary: var(--th-primary, #7185ff);
+  --interview-heading: var(--th-heading, #172033);
+  --interview-text: var(--th-text, #475569);
+  --interview-muted: var(--th-muted, #64748b);
+  --interview-border: var(--th-border, #e8eaf0);
+  --interview-surface: var(--th-surface, #ffffff);
+  --interview-soft: var(--th-surface-soft, #f8f9fc);
+
+  min-width: 0;
+  color: var(--interview-text);
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.interview-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.interview-page-heading-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--interview-primary);
+  background: var(--th-primary-soft, #f0f2ff);
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+
+.interview-page-heading h3 {
+  margin: 0 0 3px;
+  color: var(--interview-heading);
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.interview-page-heading p {
+  margin: 0;
+  color: var(--interview-muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   JOB SELECTION PANEL
+========================================= */
+
+.interview-job-panel {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 16px;
+  padding: 15px 17px;
+  background: var(--interview-surface);
+  border: 1px solid var(--interview-border);
+  border-radius: 13px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+}
+
+.interview-job-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.interview-job-search-section {
+  min-width: 0;
+}
+
+.interview-job-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--interview-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.interview-job-label i {
+  color: var(--interview-primary);
+}
+
+.interview-job-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.interview-job-input-group {
+  min-width: 0;
+  height: 42px;
+}
+
+.interview-job-input-group .input-group-text {
+  padding: 0 12px;
+  color: var(--interview-muted);
+  background: var(--interview-soft);
+  border-color: var(--interview-border);
+  border-right: 0;
+  border-radius: 9px 0 0 9px;
+  font-size: 0.85rem;
+}
+
+.interview-job-input-group .form-control {
+  min-width: 0;
+  height: 42px;
+  padding: 8px 11px;
+  color: var(--interview-heading);
+  background: var(--interview-surface);
+  border-color: var(--interview-border);
+  border-left: 0;
+  box-shadow: none;
+  font-size: 0.82rem;
+}
+
+.interview-job-input-group .form-control::placeholder {
+  color: #98a1b1;
+}
+
+.interview-job-input-group .form-control:focus {
+  border-color: var(--interview-primary);
+  box-shadow: none;
+}
+
+.interview-job-input-group:focus-within .input-group-text {
+  border-color: var(--interview-primary);
+}
+
+.interview-job-clear-search {
+  display: grid;
+  width: 40px;
+  place-items: center;
+  color: var(--interview-muted);
+  background: var(--interview-surface);
+  border: 1px solid var(--interview-border);
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+  font-size: 0.78rem;
+}
+
+.interview-job-clear-search:hover {
+  color: #dc3545;
+  background: var(--interview-soft);
+}
+
+/* =========================================
+   JOB SEARCH DROPDOWN
+========================================= */
+
+.interview-job-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1050;
+  width: 100%;
+  max-height: 280px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--interview-surface);
+  border: 1px solid var(--interview-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.13);
+}
+
+.interview-job-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.interview-job-results::-webkit-scrollbar-thumb {
+  background: #cbd2df;
+  border-radius: 10px;
+}
+
+.interview-job-feedback {
+  padding: 17px 13px;
+  color: var(--interview-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.interview-job-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 13px;
+  color: var(--interview-text);
+  background: var(--interview-surface);
+  border: 0;
+  border-bottom: 1px solid var(--interview-border);
+  text-align: left;
+  transition: background-color 0.18s ease;
+}
+
+.interview-job-option:last-child {
+  border-bottom: 0;
+}
+
+.interview-job-option:hover {
+  background: var(--interview-soft);
+}
+
+.interview-job-option.is-selected {
+  background: var(--th-primary-soft, #f0f2ff);
+}
+
+.interview-job-option-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.interview-job-option-info strong {
+  overflow: hidden;
+  color: var(--interview-heading);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.interview-job-option-info small {
+  overflow: hidden;
+  color: var(--interview-muted);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.interview-job-option > i {
+  flex-shrink: 0;
+  color: var(--interview-primary);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   SELECTED JOB SUMMARY
+========================================= */
+
+.interview-selected-job {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 70px;
+  padding: 10px 14px;
+  background: var(--interview-soft);
+  border: 1px solid var(--interview-border);
+  border-radius: 10px;
+}
+
+.interview-selected-job-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  color: var(--interview-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.interview-selected-indicator {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #16a36a;
+  border-radius: 50%;
+}
+
+.interview-selected-job-title {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 6px;
+  color: var(--interview-heading);
+  font-size: 0.87rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.interview-selected-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 15px;
+  color: var(--interview-muted);
+  font-size: 0.71rem;
+}
+
+.interview-selected-job-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.interview-selected-job-meta i {
+  flex-shrink: 0;
+  color: var(--interview-primary);
+}
+
+.interview-no-job-selected {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--interview-muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.interview-no-job-selected i {
+  flex-shrink: 0;
+  color: var(--interview-primary);
+  font-size: 1rem;
+}
+
+/* =========================================
+   CHAT CONTAINER
+========================================= */
+
+.interview-chat-container {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  .interview-job-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .interview-selected-job {
+    min-height: 65px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .interview-preparation-page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .interview-page-heading {
+    gap: 1opx;
+    margin-bottom: 13px;
+  }
+
+  .interview-page-heading-icon {
+    flex-basis: 37px;
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+  }
+
+  .interview-page-heading h3 {
+    font-size: 1.05rem;
+  }
+
+  .interview-page-heading p {
+    font-size: 0.74rem;
+  }
+
+  .interview-job-panel {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 11px;
+  }
+
+  .interview-job-layout {
+    gap: 10px;
+  }
+
+  .interview-job-label {
+    font-size: 0.76rem;
+  }
+
+  .interview-job-input-group,
+  .interview-job-input-group .form-control {
+    height: 40px;
+  }
+
+  .interview-job-input-group .form-control {
+    font-size: 0.76rem;
+  }
+
+  .interview-selected-job {
+    padding: 9px 11px;
+  }
+
+  .interview-selected-job-title {
+    font-size: 0.81rem;
+  }
+
+  .interview-selected-job-meta {
+    gap: 6px 11px;
+    font-size: 0.67rem;
+  }
+
+  .interview-no-job-selected {
+    font-size: 0.72rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .interview-preparation-page *,
+  .interview-preparation-page *::before,
+  .interview-preparation-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

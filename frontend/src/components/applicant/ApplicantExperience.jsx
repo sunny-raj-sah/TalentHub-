@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const initialExperience = {
   jobTitle: "",
@@ -18,6 +18,31 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
+  const startDateRef = useRef(null);
+const endDateRef = useRef(null);
+
+const [fieldErrors, setFieldErrors] = useState({});
+
+const formRef = useRef(null);
+const firstFieldRef = useRef(null);
+
+useEffect(() => {
+  if (showForm) {
+    formRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+
+    firstFieldRef.current?.focus({ preventScroll: true });
+  }
+}, [showForm]);
+
+useEffect(() => {
+  if (showForm && fieldErrors.endDate) {
+    endDateRef.current?.focus();
+  }
+}, [showForm, fieldErrors.endDate]);
+
   useEffect(() => {
     queueMicrotask(() => {
       setExperiences(
@@ -34,21 +59,42 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
     });
   }, [profile]);
 
-  const handleChange = (event) => {
-    const { name, value, type, checked } = event.target;
+  // const handleChange = (event) => {
+  //   const { name, value, type, checked } = event.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-      ...(name === "currentlyWorking" && checked
-        ? { endDate: "" }
-        : {}),
-    }));
-  };
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     [name]: type === "checkbox" ? checked : value,
+  //     ...(name === "currentlyWorking" && checked
+  //       ? { endDate: "" }
+  //       : {}),
+  //   }));
+  // };
+
+  const handleChange = (event) => {
+  const { name, value, type, checked } = event.target;
+
+  setFormData((prev) => ({
+    ...prev,
+    [name]: type === "checkbox" ? checked : value,
+    ...(name === "currentlyWorking" && checked
+      ? { endDate: "" }
+      : {}),
+  }));
+
+  setFieldErrors((prev) => ({
+    ...prev,
+    [name]: "",
+    ...(name === "startDate" || name === "endDate"
+      ? { startDate: "", endDate: "" }
+      : {}),
+  }));
+};
 
   const resetForm = () => {
     setFormData(initialExperience);
     setEditingId(null);
+      setFieldErrors({});
     setShowForm(false);
   };
 
@@ -62,36 +108,88 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
     setShowForm(true);
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
 
-    const experienceData = {
-      ...formData,
-      jobTitle: formData.jobTitle.trim(),
-      company: formData.company.trim(),
-      location: formData.location.trim(),
-      description: formData.description.trim(),
-      endDate: formData.currentlyWorking
-        ? ""
-        : formData.endDate,
-    };
+  const validateExperience = (data) => {
+  const errors = {};
 
-    let updatedExperiences;
+  if (
+    !data.currentlyWorking &&
+    data.startDate &&
+    data.endDate &&
+    data.endDate < data.startDate
+  ) {
+    errors.endDate = "End date cannot be earlier than start date.";
+  }
 
-    if (editingId) {
-      updatedExperiences = experiences.map((item) =>
-        item._id === editingId
-          ? { ...experienceData, _id: editingId }
-          : item
-      );
-    } else {
-      updatedExperiences = [...experiences, experienceData];
-    }
+  setFieldErrors(errors);
 
-    setExperiences(updatedExperiences);
-    resetForm();
+  return Object.keys(errors).length === 0;
+};
+
+
+  // const handleSubmit = (event) => {
+  //   event.preventDefault();
+
+  //   const experienceData = {
+  //     ...formData,
+  //     jobTitle: formData.jobTitle.trim(),
+  //     company: formData.company.trim(),
+  //     location: formData.location.trim(),
+  //     description: formData.description.trim(),
+  //     endDate: formData.currentlyWorking
+  //       ? ""
+  //       : formData.endDate,
+  //   };
+
+  //   let updatedExperiences;
+
+  //   if (editingId) {
+  //     updatedExperiences = experiences.map((item) =>
+  //       item._id === editingId
+  //         ? { ...experienceData, _id: editingId }
+  //         : item
+  //     );
+  //   } else {
+  //     updatedExperiences = [...experiences, experienceData];
+  //   }
+
+  //   setExperiences(updatedExperiences);
+  //   resetForm();
+  // };
+const handleSubmit = (event) => {
+  event.preventDefault();
+
+  if (!validateExperience(formData)) {
+    return;
+  }
+
+  const experienceData = {
+    ...formData,
+    jobTitle: formData.jobTitle.trim(),
+    company: formData.company.trim(),
+    location: formData.location.trim(),
+    description: formData.description.trim(),
+    endDate: formData.currentlyWorking
+      ? ""
+      : formData.endDate,
   };
 
+  let updatedExperiences;
+
+  if (editingId) {
+    updatedExperiences = experiences.map((item) =>
+      item._id === editingId
+        ? { ...experienceData, _id: editingId }
+        : item
+    );
+  } else {
+    updatedExperiences = [...experiences, experienceData];
+  }
+
+  setExperiences(updatedExperiences);
+  setFieldErrors({});
+  resetForm();
+};
   const handleRemove = (experienceId) => {
     setExperiences((prev) =>
       prev.filter((item) => item._id !== experienceId)
@@ -132,6 +230,7 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
             onClick={() => {
               setFormData(initialExperience);
               setEditingId(null);
+               setFieldErrors({});
               setShowForm(true);
             }}
           >
@@ -196,7 +295,8 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
 
         {showForm && (
           <form
-            className="border rounded p-3 mt-3"
+            ref={formRef}  
+          className="border rounded p-3 mt-3"
             onSubmit={handleSubmit}
           >
             <h6 className="mb-3">
@@ -207,6 +307,7 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
               <div className="col-md-6">
                 <label className="form-label">Job Title *</label>
                 <input
+                 ref={firstFieldRef}
                   type="text"
                   className="form-control"
                   name="jobTitle"
@@ -258,7 +359,7 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
                 />
               </div>
 
-              <div className="col-md-6">
+              {/* <div className="col-md-6">
                 <label className="form-label">Start Date</label>
                 <input
                   type="date"
@@ -267,9 +368,31 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
                   value={formData.startDate}
                   onChange={handleChange}
                 />
-              </div>
+              </div> */}
 
-              <div className="col-md-6">
+<div className="col-md-6">
+  <label className="form-label">Start Date</label>
+
+  <input
+    ref={startDateRef}
+    type="date"
+    className={`form-control ${
+      fieldErrors.startDate ? "is-invalid" : ""
+    }`}
+    name="startDate"
+    value={formData.startDate}
+    onChange={handleChange}
+    aria-invalid={Boolean(fieldErrors.startDate)}
+  />
+
+  {fieldErrors.startDate && (
+    <div className="invalid-feedback">
+      {fieldErrors.startDate}
+    </div>
+  )}
+</div>
+
+              {/* <div className="col-md-6">
                 <label className="form-label">End Date</label>
                 <input
                   type="date"
@@ -279,7 +402,32 @@ function ApplicantExperience({ profile, onSave, isUpdating }) {
                   onChange={handleChange}
                   disabled={formData.currentlyWorking}
                 />
-              </div>
+              </div> */}
+              <div className="col-md-6">
+  <label className="form-label">End Date</label>
+
+  <input
+    ref={endDateRef}
+    type="date"
+    className={`form-control ${
+      fieldErrors.endDate ? "is-invalid" : ""
+    }`}
+    name="endDate"
+    value={formData.endDate}
+    onChange={handleChange}
+    disabled={formData.currentlyWorking}
+    aria-invalid={Boolean(fieldErrors.endDate)}
+    aria-describedby={
+      fieldErrors.endDate ? "endDateError" : undefined
+    }
+  />
+
+  {fieldErrors.endDate && (
+    <div id="endDateError" className="invalid-feedback">
+      {fieldErrors.endDate}
+    </div>
+  )}
+</div>
 
               <div className="col-12">
                 <div className="form-check">

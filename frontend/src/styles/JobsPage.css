@@ -1,0 +1,547 @@
+ 
+/* =========================================
+   TALENTHUB - JOBS PAGE
+   Responsive layout and horizontal spacing
+========================================= */
+
+/* =========================================
+   PAGE CONTAINER
+========================================= */
+
+.jobs-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding-top: clamp(20px, 4vw, 48px);
+  padding-bottom: clamp(32px, 6vw, 64px);
+   padding-top: 8px;
+}
+
+/*
+  Override public-layout container padding.
+  Keep the Jobs page wider without changing
+  spacing on other public pages.
+*/
+
+.th-public-main .container-fluid.jobs-page {
+  width: 100%;
+  max-width: none;
+  padding-left: clamp(10px, 1.25vw, 18px);
+  padding-right: clamp(10px, 1.25vw, 18px);
+}
+
+.jobs-page-header {
+  min-width: 0;
+  margin-bottom: clamp(18px, 3vw, 28px);
+}
+
+.jobs-page-title {
+  margin-top: 6px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MAIN FILTER + RESULTS LAYOUT
+========================================= */
+
+.jobs-main-layout {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.jobs-filter-sidebar,
+.jobs-results-section {
+  min-width: 0;
+}
+
+.jobs-filter-sidebar > .job-filters-card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   RESULTS HEADER + SORT
+========================================= */
+
+.jobs-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  margin-bottom: clamp(16px, 3vw, 24px);
+}
+
+.jobs-results-heading-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.jobs-results-title {
+  margin: 0 0 6px;
+  color: var(--th-text);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+
+  outline: none;
+  scroll-margin-top: calc(
+    var(--th-public-nav-height, 76px) + 16px
+  );
+}
+
+.jobs-results-heading-content p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.jobs-sort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.jobs-sort-select {
+  width: 180px;
+  min-width: 0;
+  min-height: 40px;
+}
+
+/* =========================================
+   JOB CARDS
+========================================= */
+
+.jobs-cards-row {
+  min-width: 0;
+}
+
+.jobs-cards-row > * {
+  min-width: 0;
+}
+
+.jobs-cards-row .card,
+.jobs-cards-row .job-card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   LOADING / ERROR / EMPTY STATES
+========================================= */
+
+.jobs-skeleton-body {
+  min-width: 0;
+  padding: 16px;
+}
+
+.jobs-skeleton-body .placeholder {
+  max-width: 100%;
+}
+
+.jobs-state-card {
+  min-width: 0;
+  padding: clamp(24px, 5vw, 48px)
+    clamp(16px, 4vw, 32px);
+
+  color: var(--th-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius-xl);
+}
+
+.jobs-state-icon {
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.5rem);
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.jobs-pagination-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  margin-top: clamp(24px, 5vw, 40px);
+}
+
+.jobs-pagination-bar > p {
+  overflow-wrap: anywhere;
+}
+
+.jobs-pagination-bar nav {
+  max-width: 100%;
+}
+
+.jobs-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.jobs-pagination .page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* =========================================
+   BOOTSTRAP GRID SPACING OVERRIDES
+========================================= */
+
+/*
+  More specific selectors are necessary because
+  public-layout.css also defines .th-public-main .row.
+*/
+
+.th-public-main .row.jobs-main-layout {
+  --bs-gutter-x: clamp(12px, 1.5vw, 20px);
+  --bs-gutter-y: 0;
+}
+
+.th-public-main .row.jobs-cards-row {
+  --bs-gutter-x: 16px;
+  --bs-gutter-y: 16px;
+}
+
+/* =========================================
+   TABLET + DESKTOP
+   >= 768px
+========================================= */
+
+@media (min-width: 768px) {
+  .jobs-main-layout {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .jobs-filter-sidebar {
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
+    max-width: 33.333333%;
+    min-width: 0;
+  }
+
+  .jobs-results-section {
+    flex: 1 1 0;
+    width: 0;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .jobs-results-header {
+    gap: 12px;
+  }
+
+  .jobs-results-title {
+    font-size: 1.35rem;
+  }
+
+  .jobs-sort-select {
+    width: 160px;
+  }
+}
+
+/* =========================================
+   DESKTOP
+   >= 992px
+========================================= */
+
+@media (min-width: 992px) {
+  .jobs-filter-sidebar {
+    flex: 0 0 25%;
+    width: 25%;
+    max-width: 25%;
+  }
+
+  .jobs-results-section {
+    flex: 1 1 0;
+    width: 0;
+    max-width: none;
+  }
+}
+
+/* =========================================
+   TABLET
+   768px - 991px
+========================================= */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .th-public-main .container-fluid.jobs-page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+   < 768px
+========================================= */
+
+@media (max-width: 767.98px) {
+  .jobs-page {
+    padding-top: 2px;
+    padding-bottom: 40px;
+  }
+  .jobs-sort {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  .jobs-sort-select {
+    width: 100%;
+    max-width: 220px;
+  }
+  .jobs-page-header {
+    margin-bottom: 20px;
+  }
+
+  .th-public-main .container-fluid.jobs-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* Full-width results on mobile */
+
+  .th-public-main .row.jobs-main-layout {
+    display: flex;
+    flex-wrap: wrap;
+
+    width: 100%;
+    min-width: 0;
+    margin-right: 0;
+    margin-left: 0;
+
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+  }
+
+  /* The filter component uses its own mobile toggle */
+
+  .jobs-main-layout > .jobs-filter-sidebar {
+    position: relative;
+
+    flex: 0 0 0 !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    min-width: 0 !important;
+
+    height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .jobs-main-layout > .jobs-results-section {
+    position: relative;
+
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  /* Results heading and sort */
+
+  .jobs-results-header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+
+    width: 100%;
+  }
+
+  .jobs-results-heading-content {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .jobs-results-title {
+    margin-bottom: 6px;
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    line-height: 1.35;
+  }
+
+  .jobs-results-count {
+    font-size: 0.875rem;
+  }
+
+  /* .jobs-sort {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+  } */
+   .jobs-sort {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin: 12px 0 0;
+}
+
+  /* .jobs-sort-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    font-size: 0.875rem;
+  } */
+
+  .jobs-sort-select {
+  width: 190px;
+  max-width: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+  /* Job cards */
+
+  .th-public-main .row.jobs-cards-row {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+  }
+
+  /* Pagination */
+
+  .jobs-pagination-bar {
+    width: 100%;
+  }
+
+  .jobs-pagination-bar nav {
+    width: 100%;
+  }
+
+  .jobs-pagination .page-link {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+   < 576px
+========================================= */
+
+@media (max-width: 575.98px) {
+  .jobs-page {
+    padding-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .jobs-page-header p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .jobs-results-title {
+    font-size: 1.2rem;
+  }
+
+  .jobs-state-card {
+    padding: 24px 14px;
+  }
+
+  .jobs-pagination {
+    gap: 2px;
+  }
+
+  .jobs-pagination .page-link {
+    min-width: 36px;
+    min-height: 38px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+   < 360px
+========================================= */
+
+@media (max-width: 359.98px) {
+  .jobs-page {
+    padding-top: 16px;
+  }
+
+  .th-public-main .container-fluid.jobs-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .jobs-results-title {
+    font-size: 1.25rem;
+  }
+
+  .jobs-results-count {
+    font-size: 0.8125rem;
+  }
+
+  .jobs-sort {
+    gap: 8px;
+  }
+
+  .jobs-sort-select {
+    font-size: 0.8125rem;
+       max-width: 100%;
+  }
+
+  .th-public-main .row.jobs-cards-row {
+    --bs-gutter-x: 10px;
+    --bs-gutter-y: 10px;
+  }
+
+  .jobs-pagination-bar {
+    gap: 10px;
+  }
+
+  .jobs-pagination-bar > p {
+    font-size: 0.75rem;
+  }
+
+  .jobs-pagination .page-link {
+    padding: 0.35rem 0.4rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* =========================================
+   LOADING SKELETON RESPONSIVENESS
+========================================= */
+
+@media (min-width: 576px) {
+  .jobs-skeleton-body {
+    padding: 24px;
+  }
+}

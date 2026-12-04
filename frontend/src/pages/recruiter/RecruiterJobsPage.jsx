@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -28,6 +28,7 @@ const JOBS_PER_PAGE = 10;
 
 function RecruiterJobsPage() {
   const dispatch = useDispatch();
+const jobCardRefs = useRef({});
 
   const {
     jobsData,
@@ -123,16 +124,31 @@ function RecruiterJobsPage() {
     setSelectedAction(action);
   };
 
-  const handleCloseModal = () => {
-    if (isActionLoading) return;
+  // const handleCloseModal = () => {
+  //   if (isActionLoading) return;
 
-    setSelectedJob(null);
-    setSelectedAction(null);
+  //   setSelectedJob(null);
+  //   setSelectedAction(null);
 
-    clearActionState();
-  };
+  //   clearActionState();
+  // };
 
   // Execute the selected job action.
+  const handleCloseModal = () => {
+  if (isActionLoading) return;
+
+  const jobId = selectedJob?._id;
+
+  setSelectedJob(null);
+  setSelectedAction(null);
+
+  // dispatch(clearActionError());
+
+  requestAnimationFrame(() => {
+    jobCardRefs.current[jobId]?.focus();
+  });
+};
+
   const handleConfirmAction = async () => {
     if (!selectedJob?._id || !selectedAction || isActionLoading) {
       return;
@@ -263,6 +279,9 @@ function RecruiterJobsPage() {
                 <RecruiterJobCard
                   key={job._id}
                   job={job}
+                   cardRef={(element) => {
+    jobCardRefs.current[job._id] = element;
+  }}
                   onArchive={(selected) =>
                     handleActionClick(selected, "archive")
                   }

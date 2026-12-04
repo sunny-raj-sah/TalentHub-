@@ -1,18 +1,54 @@
- @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 /* =========================================
    TALENTHUB - GLOBAL DESIGN SYSTEM
    Single source of truth for tokens.
    Import this file first, before
    public-layout.css and dashboard-layout.css.
+
+   Breakpoints (match Bootstrap 5):
+   xs  < 576px   phones
+   sm  >= 576px  large phones
+   md  >= 768px  tablets
+   lg  >= 992px  small laptops
+   xl  >= 1200px desktops
+   xxl >= 1400px large screens
 ========================================= */
 
 :root {
   /* ---------- Typography ---------- */
-  font-family: "DM Sans", sans-serif;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --th-font-body: "DM Sans", sans-serif;
-  --th-font-heading: "Plus Jakarta Sans", sans-serif;
+  --th-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --th-font-heading: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---------- Fluid type scale ---------- */
+  --th-fs-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --th-fs-sm: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+  --th-fs-base: clamp(0.9375rem, 0.91rem + 0.15vw, 1rem);
+  --th-fs-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --th-fs-h6: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --th-fs-h5: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --th-fs-h4: clamp(1.2rem, 1.08rem + 0.6vw, 1.5rem);
+  --th-fs-h3: clamp(1.35rem, 1.15rem + 1vw, 1.875rem);
+  --th-fs-h2: clamp(1.6rem, 1.25rem + 1.75vw, 2.5rem);
+  --th-fs-h1: clamp(1.9rem, 1.3rem + 3vw, 3.5rem);
+
+  /* ---------- Fluid spacing ---------- */
+  /* side space of every page: ~12px on small phones, up to 32px on desktop */
+  --th-gutter: clamp(12px, 3vw, 32px);
+  --th-section-space: clamp(40px, 7vw, 96px);
+  --th-card-padding: clamp(16px, 2.5vw, 24px);
+
+  /* ---------- Layout ---------- */
+  --th-topbar-height: 64px;
+  --th-touch-target: 44px;
+
+  /* ---------- Safe areas (notched phones) ---------- */
+  --th-safe-top: env(safe-area-inset-top, 0px);
+  --th-safe-right: env(safe-area-inset-right, 0px);
+  --th-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --th-safe-left: env(safe-area-inset-left, 0px);
 
   /* ---------- Brand ---------- */
   --th-primary: #7185ff;
@@ -98,25 +134,43 @@
   --th-public-border: var(--th-border);
 }
 
+/* Slightly smaller topbar on phones */
+@media (max-width: 575.98px) {
+  :root {
+    --th-topbar-height: 56px;
+  }
+}
+
 /* =========================================
    GLOBAL RESET
 ========================================= */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--th-topbar-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh; /* fixes mobile browser address-bar jump */
   font-family: var(--th-font-body);
+  font-size: var(--th-fs-base);
+  line-height: 1.6;
   color: var(--th-text);
   background: var(--th-background);
+  overflow-x: hidden; /* safety net: never scroll sideways */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -134,10 +188,45 @@ h6 {
   font-family: var(--th-font-heading);
   color: var(--th-heading);
   font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--th-fs-h1);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: var(--th-fs-h2);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--th-fs-h3);
+}
+
+h4 {
+  font-size: var(--th-fs-h4);
+}
+
+h5 {
+  font-size: var(--th-fs-h5);
+}
+
+h6 {
+  font-size: var(--th-fs-h6);
 }
 
 p {
   color: inherit;
+  text-wrap: pretty;
+}
+
+small,
+.small {
+  font-size: var(--th-fs-sm);
 }
 
 a {
@@ -156,8 +245,54 @@ button {
   cursor: pointer;
 }
 
-img {
+/* =========================================
+   MEDIA - never overflow the screen
+========================================= */
+
+img,
+video,
+canvas,
+svg {
   max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+/* Long words, emails and URLs must not break layouts */
+.text-break-safe,
+td,
+th,
+li {
+  overflow-wrap: anywhere;
+}
+
+pre,
+code {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* =========================================
+   TABLES - scroll inside, not the page
+========================================= */
+
+.table-responsive {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767.98px) {
+  .table > :not(caption) > * > * {
+    padding: 0.65rem 0.75rem;
+    white-space: nowrap;
+  }
 }
 
 /* =========================================
@@ -166,7 +301,7 @@ img {
 
 .form-control,
 .form-select {
-  min-height: 46px;
+  min-height: var(--th-touch-target);
   color: var(--th-heading);
   background-color: var(--th-surface);
   border-color: var(--th-border);
@@ -191,6 +326,34 @@ img {
 .form-select:disabled {
   background-color: var(--th-surface-soft);
   cursor: not-allowed;
+}
+
+textarea.form-control {
+  min-height: 96px;
+}
+
+/* iOS Safari zooms the page if input font-size < 16px */
+@media (max-width: 767.98px) {
+  .form-control,
+  .form-select,
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Stack input groups on very small phones */
+@media (max-width: 479.98px) {
+  .input-group:not(.flex-nowrap) {
+    flex-wrap: wrap;
+  }
+
+  .input-group:not(.flex-nowrap) > .form-control,
+  .input-group:not(.flex-nowrap) > .form-select {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }
 
 /* =========================================
@@ -238,6 +401,25 @@ img {
   --bs-btn-active-border-color: var(--th-primary-dark);
 }
 
+/* Comfortable tap targets on touch screens */
+@media (pointer: coarse) {
+  .btn:not(.btn-sm) {
+    min-height: var(--th-touch-target);
+  }
+
+  .btn-sm {
+    min-height: 38px;
+  }
+}
+
+/* Full-width buttons inside stacked actions on phones */
+@media (max-width: 575.98px) {
+  .btn-block-mobile {
+    display: block;
+    width: 100%;
+  }
+}
+
 /* =========================================
    CARDS
 ========================================= */
@@ -248,6 +430,11 @@ img {
   border: 1px solid var(--th-border);
   border-radius: var(--th-radius-md);
   box-shadow: var(--th-shadow-sm);
+  min-width: 0; /* lets cards shrink inside flex/grid */
+}
+
+.card-body {
+  padding: var(--th-card-padding);
 }
 
 /* =========================================
@@ -261,18 +448,114 @@ img {
     border-color 0.2s ease;
 }
 
-.job-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--th-shadow-md) !important;
-  border-color: var(--th-primary-border) !important;
-}
-
 .job-card h5 a {
   transition: color 0.2s ease;
 }
 
-.job-card h5 a:hover {
-  color: var(--th-primary) !important;
+/* Hover effects only where a real hover exists (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--th-shadow-md) !important;
+    border-color: var(--th-primary-border) !important;
+  }
+
+  .job-card h5 a:hover {
+    color: var(--th-primary) !important;
+  }
+}
+
+/* Touch feedback instead of hover */
+@media (hover: none) {
+  .job-card:active {
+    border-color: var(--th-primary-border) !important;
+    box-shadow: var(--th-shadow-md) !important;
+  }
+}
+
+/* =========================================
+   CONTAINER / LAYOUT
+========================================= */
+
+/*
+  The ":root" prefix raises specificity so these rules win no matter
+  whether Bootstrap's CSS is imported before or after this file.
+*/
+
+/* Vite's starter App.css puts "padding: 2rem" (32px) on #root, which adds a
+   big gap on the left and right of EVERY page. Neutralise it here. */
+html body #root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: inherit;
+}
+
+:root .container,
+:root .container-fluid {
+  --bs-gutter-x: calc(var(--th-gutter) * 2);
+  padding-right: var(--th-gutter);
+  padding-left: var(--th-gutter);
+}
+
+/* Respect notches in landscape */
+@supports (padding: max(0px)) {
+  :root .container,
+  :root .container-fluid {
+    padding-right: max(var(--th-gutter), var(--th-safe-right));
+    padding-left: max(var(--th-gutter), var(--th-safe-left));
+  }
+}
+
+/* A .container nested inside another .container / .container-fluid
+   (for example a layout wrapper + a page wrapper) would double the side
+   space. The inner one adds nothing. */
+:root .container .container,
+:root .container .container-fluid,
+:root .container-fluid .container,
+:root .container-fluid .container-fluid {
+  max-width: 100%;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* Bootstrap fixes .container at 540px between 576px and 767px, which leaves
+   wide empty bands on both sides of phones in landscape and small tablets.
+   Below 768px the container simply uses the full screen width; the side
+   space then comes only from the (small) padding above. */
+@media (max-width: 767.98px) {
+  :root .container,
+  :root .container-fluid {
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+/* Optional helper for page sections */
+.th-section {
+  padding-top: var(--th-section-space);
+  padding-bottom: var(--th-section-space);
+}
+
+/* =========================================
+   MODALS & DROPDOWNS ON SMALL SCREENS
+========================================= */
+
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .dropdown-menu {
+    max-width: calc(100vw - 24px);
+  }
+
+  .toast-container {
+    max-width: calc(100vw - 24px);
+  }
 }
 
 /* =========================================
@@ -285,14 +568,8 @@ img {
 }
 
 :focus-visible {
-  outline-color: var(--th-primary);
-}
-
-@media (max-width: 576px) {
-  .container {
-    padding-right: 18px;
-    padding-left: 18px;
-  }
+  outline: 2px solid var(--th-primary);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -306,5 +583,6 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

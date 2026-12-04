@@ -1,13 +1,68 @@
- /* =========================================
+/* =========================================
    TALENTHUB - DASHBOARD LAYOUT
    Shared by Applicant and Recruiter
    Light Sidebar Theme
+
+   Breakpoints
+   >= 992px   desktop  : fixed sidebar (260px / 78px collapsed)
+   <  992px   tablet + phone : sidebar becomes a drawer
+   <  576px   phone    : tightest side spacing
 ========================================= */
+
+/* =========================================
+   LAYOUT VARIABLES
+   (override the values from index.css)
+========================================= */
+ :root {
+  --th-topbar-height: 76px;
+  --th-sidebar-width: 260px;
+  --th-sidebar-collapsed-width: 78px;
+
+  /* Keep dashboard content wider on all screen sizes */
+  --th-content-x: clamp(10px, 1.5vw, 22px);
+  --th-content-top: clamp(12px, 1.8vw, 22px);
+  --th-content-bottom: clamp(20px, 3vw, 36px);
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --th-topbar-height: 68px;
+    --th-content-x: 14px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --th-topbar-height: 60px;
+    --th-content-x: 10px;
+    --th-content-top: 12px;
+    --th-content-bottom: 24px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  :root {
+    --th-content-x: 8px;
+  }
+}
+
+/* Prevent padding and borders from increasing element width */
+.th-workspace,
+.th-workspace * {
+  box-sizing: border-box;
+}
+
+.th-workspace-main,
+.th-workspace-content,
+.th-content-enter {
+  min-width: 0;
+}
 
 /* Main workspace */
 
 .th-workspace {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--th-workspace-bg);
 }
 
@@ -21,20 +76,22 @@
   z-index: 1040;
   display: flex;
   flex-direction: column;
-  width: 260px;
+  width: var(--th-sidebar-width);
   height: 100vh;
+  height: 100dvh;
   padding: 0 14px;
   color: var(--th-sidebar-text);
   background: var(--th-sidebar-bg);
   border-right: 1px solid var(--th-sidebar-border);
   transition:
     width var(--th-transition),
-    transform var(--th-transition);
+    transform var(--th-transition),
+    box-shadow var(--th-transition);
   overflow: hidden;
 }
 
 .th-sidebar-collapsed {
-  width: 78px;
+  width: var(--th-sidebar-collapsed-width);
 }
 
 /* =========================================
@@ -43,8 +100,8 @@
 
 .th-sidebar-brand {
   position: relative;
-  height: 76px;
-  min-height: 76px;
+  height: var(--th-topbar-height);
+  min-height: var(--th-topbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -179,6 +236,11 @@
   flex-direction: column;
   gap: 6px;
   padding-top: 10px;
+  min-height: 0;
+  /* short phones / landscape: nav scrolls instead of being cut off */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .th-nav-link {
@@ -290,7 +352,8 @@
 
 .th-sidebar-bottom {
   margin-top: auto;
-  padding-bottom: 15px;
+  padding-bottom: calc(15px + var(--th-safe-bottom, 0px));
+  flex-shrink: 0;
 }
 
 .th-sidebar-divider {
@@ -444,13 +507,15 @@
 ========================================= */
 
 .th-workspace-main {
+  min-width: 0; /* lets wide children (tables, charts) shrink */
   min-height: 100vh;
-  margin-left: 260px;
+  min-height: 100dvh;
+  margin-left: var(--th-sidebar-width);
   transition: margin-left var(--th-transition);
 }
 
 .th-workspace-main.th-main-collapsed {
-  margin-left: 78px;
+  margin-left: var(--th-sidebar-collapsed-width);
 }
 
 /* =========================================
@@ -461,22 +526,30 @@
   position: sticky;
   top: 0;
   z-index: 1020;
-  height: 76px;
+  height: var(--th-topbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 0 32px;
+  gap: 12px;
+  padding: 0 var(--th-content-x);
   background: var(--th-topbar-bg);
   border-bottom: 1px solid var(--th-border);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Title block may shrink and truncate instead of pushing the avatar off-screen */
+.th-topbar > * {
+  min-width: 0;
 }
 
 .th-menu-button {
   display: none;
+  flex-shrink: 0;
   width: 39px;
   height: 39px;
   place-items: center;
+  padding: 0;
   color: var(--th-text);
   font-size: 23px;
   background: var(--th-surface-soft);
@@ -497,6 +570,9 @@
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 1.25px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .th-page-title {
@@ -505,6 +581,10 @@
   font-size: 17px;
   font-weight: 750;
   letter-spacing: -0.4px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .th-role-chip {
@@ -515,6 +595,7 @@
   color: var(--th-text);
   font-size: 11px;
   font-weight: 650;
+  white-space: nowrap;
   background: var(--th-surface-soft);
   border: 1px solid var(--th-border);
   border-radius: 30px;
@@ -531,9 +612,116 @@
    WORKSPACE CONTENT
 ========================================= */
 
+ 
+/* =========================================
+   WORKSPACE CONTENT
+========================================= */
+
 .th-workspace-content {
-  min-height: calc(100vh - 76px);
-  padding: 25px 30px 40px;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - var(--th-topbar-height));
+  min-height: calc(100dvh - var(--th-topbar-height));
+
+  padding:
+    var(--th-content-top)
+    var(--th-content-x)
+    var(--th-content-bottom);
+
+  overflow-x: clip;
+}
+
+/* Main page wrapper */
+.th-content-enter {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  animation: th-content-enter 350ms ease both;
+}
+
+/* Remove Bootstrap's fixed container widths and extra side padding */
+.th-workspace-content .container,
+.th-workspace-content .container-fluid {
+  width: 100%;
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* Prevent grid rows from extending beyond the workspace */
+.th-workspace-content .row {
+  max-width: 100%;
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+
+/* Let columns and cards shrink instead of forcing page overflow */
+.th-workspace-content .row > *,
+.th-workspace-content [class*="col-"],
+.th-workspace-content .card {
+  min-width: 0;
+}
+
+/* Responsive grid spacing */
+@media (max-width: 575.98px) {
+  .th-workspace-content .row {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+  }
+
+  .th-workspace-content .card-body {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .th-workspace-content .card-body {
+    padding: 10px;
+  }
+}
+
+@keyframes th-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/*
+  IMPORTANT - removes the "double" side space.
+  Bootstrap's .container / .container-fluid add their own side
+  padding (and max-width). Inside the dashboard the workspace
+  already provides the spacing, so these must not add more.
+*/
+.th-workspace-content > .container,
+.th-workspace-content > .container-fluid,
+.th-workspace-content .container,
+.th-workspace-content .container-fluid {
+  max-width: 100%;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* Tighter column gutters on phones so cards use the full width */
+@media (max-width: 575.98px) {
+  .th-workspace-content .row {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+  }
+
+  /* Cards: smaller inner padding = more room for the actual content */
+  .th-workspace-content .card-body {
+    padding: 14px;
+  }
 }
 
 .th-content-enter {
@@ -553,30 +741,33 @@
 }
 
 /* =========================================
-   MOBILE DRAWER
+   MOBILE + TABLET DRAWER  (< 992px)
+   The 260px fixed sidebar would eat a third of a
+   tablet, so the drawer is used up to 991px.
 ========================================= */
 
 .th-sidebar-backdrop {
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991.98px) {
   .th-sidebar,
   .th-sidebar-collapsed {
-    width: 270px;
+    width: min(280px, 85vw);
     transform: translateX(-105%);
-    box-shadow: 20px 0 50px rgba(10, 18, 35, 0.12);
+    box-shadow: none;
   }
 
   .th-sidebar-mobile-open {
     transform: translateX(0);
+    box-shadow: 20px 0 50px rgba(10, 18, 35, 0.12);
   }
 
   .th-menu-button {
     display: grid;
   }
 
-  /* Restore full sidebar content on mobile,
+  /* Restore full sidebar content in the drawer,
      even when desktop collapsed state is active. */
 
   .th-sidebar-collapsed .th-sidebar-brand {
@@ -611,6 +802,10 @@
   .th-sidebar-collapsed .th-nav-link {
     justify-content: flex-start;
     padding: 0 12px;
+  }
+
+  .th-sidebar-collapsed .th-nav-link:hover {
+    transform: translateX(2px);
   }
 
   .th-sidebar-collapsed .th-nav-label {
@@ -664,19 +859,10 @@
     animation: th-backdrop-enter 200ms ease both;
   }
 
+  /* Content takes the full screen width */
   .th-workspace-main,
   .th-workspace-main.th-main-collapsed {
     margin-left: 0;
-  }
-
-  .th-topbar {
-    height: 68px;
-    padding: 0 16px;
-  }
-
-  .th-workspace-content {
-    min-height: calc(100vh - 68px);
-    padding: 20px 15px 30px;
   }
 
   .th-role-chip {
@@ -685,10 +871,29 @@
 }
 
 /* =========================================
-   SMALL MOBILE
+   PHONES  (< 576px)
 ========================================= */
 
-@media (max-width: 420px) {
+@media (max-width: 575.98px) {
+  .th-topbar {
+    gap: 10px;
+  }
+
+  .th-page-title {
+    font-size: 16px;
+  }
+
+  .th-menu-button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES  (< 420px)
+========================================= */
+
+@media (max-width: 419.98px) {
   .th-topbar-eyebrow {
     font-size: 8px;
   }
@@ -700,11 +905,60 @@
   .th-topbar-avatar {
     width: 33px;
     height: 33px;
+    border-radius: 11px;
+  }
+}
+
+/* =========================================
+   SHORT SCREENS (phones in landscape)
+========================================= */
+
+@media (max-height: 520px) and (max-width: 991.98px) {
+  .th-nav-link {
+    min-height: 40px;
+  }
+
+  .th-sidebar-section-label {
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .th-sidebar-footer {
+    display: none;
+  }
+}
+
+/* =========================================
+   NOTCH / SAFE AREAS
+========================================= */
+
+@supports (padding: max(0px)) {
+  .th-topbar {
+    padding-right: max(var(--th-content-x), var(--th-safe-right, 0px));
+    padding-left: max(var(--th-content-x), var(--th-safe-left, 0px));
   }
 
   .th-workspace-content {
-    padding-right: 12px;
-    padding-left: 12px;
+    padding-right: max(var(--th-content-x), var(--th-safe-right, 0px));
+    padding-left: max(var(--th-content-x), var(--th-safe-left, 0px));
+    padding-bottom: max(var(--th-content-bottom), calc(var(--th-safe-bottom, 0px) + 16px));
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  /* no sticky hover shift after tapping a link */
+  .th-nav-link:hover {
+    transform: none;
+  }
+
+  .th-menu-button,
+  .th-sidebar-collapse-button {
+    min-width: 40px;
+    min-height: 40px;
   }
 }
 

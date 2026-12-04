@@ -1,26 +1,90 @@
- /* =========================================
+
+/* =========================================
    TALENTHUB - PUBLIC LAYOUT
-   Navbar and footer for public pages.
-   All colors, radii and transitions come from
-   the tokens in index.css (imported first).
+   Shared public navbar and footer.
+   Responsive spacing and layout.
 ========================================= */
+
+/* =========================================
+   LAYOUT VARIABLES
+========================================= */
+
+:root {
+  --th-public-nav-height: 76px;
+  --th-public-content-max: 1440px;
+  --th-public-content-padding: clamp(12px, 2.5vw, 32px);
+  --th-public-content-top-gap: 0px;
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --th-public-nav-height: 68px;
+    --th-public-content-padding: 18px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --th-public-nav-height: 62px;
+    --th-public-content-padding: 12px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  :root {
+    --th-public-content-padding: 10px;
+  }
+}
 
 /* =========================================
    PUBLIC LAYOUT
 ========================================= */
 
 .th-public-layout {
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   color: var(--th-public-heading);
   background: var(--th-workspace-bg);
+  overflow-x: clip;
 }
 
 .th-public-main {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
   width: 100%;
+  min-width: 0;
+    padding-top: var(--th-public-content-top-gap);
+}
+
+/*
+   Normalize horizontal spacing for Bootstrap
+   containers inside public pages.
+
+   Keep Bootstrap's responsive max-widths,
+   but use consistent, smaller side padding.
+*/
+
+.th-public-main .container,
+.th-public-main .container-fluid {
+  padding-inline: var(--th-public-content-padding);
+}
+
+.th-public-main .row {
+  --bs-gutter-x: clamp(16px, 2.5vw, 28px);
+}
+
+/* Prevent long content from expanding layouts */
+.th-public-main img,
+.th-public-main video,
+.th-public-main iframe {
+  max-width: 100%;
+}
+
+.th-public-main {
+  overflow-wrap: break-word;
 }
 
 /* =========================================
@@ -31,6 +95,7 @@
   position: sticky;
   top: 0;
   z-index: 1030;
+  padding-top: var(--th-safe-top, 0px);
   background: var(--th-topbar-bg);
   border-bottom: 1px solid var(--th-public-border);
   backdrop-filter: blur(14px);
@@ -38,14 +103,16 @@
 }
 
 .th-public-navbar-inner {
-  min-height: 76px;
+  min-height: var(--th-public-nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: clamp(12px, 2vw, 25px);
 }
 
-/* Brand */
+/* =========================================
+   BRAND
+========================================= */
 
 .th-public-brand {
   display: inline-flex;
@@ -84,9 +151,12 @@
   color: var(--th-primary);
 }
 
-/* Desktop navigation */
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
 
 .th-public-nav-center {
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -104,6 +174,7 @@
   color: var(--th-text);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   border: 1px solid transparent;
   border-radius: var(--th-radius);
@@ -128,7 +199,9 @@
   font-size: 16px;
 }
 
-/* Authentication actions */
+/* =========================================
+   AUTHENTICATION ACTIONS
+========================================= */
 
 .th-public-actions {
   display: flex;
@@ -149,6 +222,7 @@
   padding: 0 15px;
   font-size: 12px;
   font-weight: 650;
+  white-space: nowrap;
   text-decoration: none;
   border-radius: 9px;
   transition: all 180ms ease;
@@ -191,11 +265,15 @@
   box-shadow: var(--th-primary-shadow-hover);
 }
 
+/* Logout */
+
 .th-public-logout-btn {
   width: 39px;
   height: 39px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
+  padding: 0;
   color: var(--th-muted);
   background: var(--th-workspace-bg);
   border: 1px solid var(--th-public-border);
@@ -214,9 +292,12 @@
   cursor: not-allowed;
 }
 
-/* Account */
+/* =========================================
+   ACCOUNT
+========================================= */
 
 .th-public-account {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -258,13 +339,17 @@
   font-size: 10px;
 }
 
-/* Mobile menu button */
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
 
 .th-public-menu-button {
   width: 39px;
   height: 39px;
+  flex-shrink: 0;
   display: none;
   place-items: center;
+  padding: 0;
   color: var(--th-text);
   font-size: 23px;
   background: var(--th-surface-soft);
@@ -279,10 +364,42 @@
   border-color: var(--th-primary-border);
 }
 
-/* Mobile menu */
-
 .th-public-mobile-menu {
   display: none;
+}
+
+/* =========================================
+   COMPACT DESKTOP
+   992px - 1199px
+========================================= */
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .th-public-navbar-inner {
+    gap: 12px;
+  }
+
+  .th-public-nav-center {
+    gap: 2px;
+  }
+
+  .th-public-nav-link {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+
+  .th-public-actions {
+    gap: 6px;
+  }
+
+  .th-public-login-btn,
+  .th-public-dashboard-btn,
+  .th-public-start-btn {
+    padding-inline: 12px;
+  }
+
+  .th-public-account-name {
+    max-width: 90px;
+  }
 }
 
 /* =========================================
@@ -290,12 +407,41 @@
 ========================================= */
 
 .th-public-footer {
+  width: 100%;
+  min-width: 0;
   margin-top: auto;
-  padding: 42px 0 18px;
+  padding: clamp(30px, 4vw, 42px) 0
+    calc(18px + var(--th-safe-bottom, 0px));
   color: var(--th-text);
   background: var(--th-public-bg);
   border-top: 1px solid var(--th-public-border);
 }
+
+/*
+   Footer container:
+   centered on large screens,
+   smaller horizontal padding on phones.
+*/
+
+.th-public-footer .th-public-container {
+  width: 100%;
+  max-width: var(--th-public-content-max);
+  margin-inline: auto;
+  padding-inline: var(--th-public-content-padding);
+}
+
+/* Footer grid spacing */
+
+.th-public-footer .row {
+  --bs-gutter-x: clamp(16px, 2.5vw, 28px);
+  --bs-gutter-y: clamp(20px, 3vw, 28px);
+}
+
+.th-public-footer [class*="col-"] {
+  min-width: 0;
+}
+
+/* Footer brand */
 
 .th-footer-brand {
   display: inline-flex;
@@ -319,22 +465,32 @@
   letter-spacing: -0.5px;
 }
 
+/* Footer description */
+
 .th-footer-description {
+  width: 100%;
   max-width: 340px;
   margin: 14px 0 0;
   color: var(--th-muted);
   font-size: 12px;
   line-height: 1.8;
+  overflow-wrap: break-word;
 }
+
+/* Footer headings */
 
 .th-footer-heading {
   margin: 5px 0 15px;
   color: var(--th-heading);
+  font-family: var(--th-font-heading);
   font-size: 11px;
   font-weight: 750;
+  line-height: 1.4;
   letter-spacing: 0.7px;
   text-transform: uppercase;
 }
+
+/* Footer links */
 
 .th-footer-links {
   display: flex;
@@ -356,13 +512,19 @@
   color: var(--th-primary);
 }
 
+/* Platform text */
+
 .th-footer-platform-text {
+  width: 100%;
   max-width: 270px;
   margin: 0;
   color: var(--th-muted);
   font-size: 12px;
   line-height: 1.8;
+  overflow-wrap: break-word;
 }
+
+/* Platform badge */
 
 .th-footer-platform-badge {
   display: inline-flex;
@@ -386,30 +548,38 @@
   background: var(--th-success);
 }
 
+/* Footer divider */
+
 .th-footer-divider {
   height: 1px;
   margin: 30px 0 16px;
   background: var(--th-border);
 }
 
+/* Footer bottom */
+
 .th-footer-bottom {
+  min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   color: var(--th-muted);
   font-size: 10px;
 }
 
+.th-footer-bottom p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 /* =========================================
    TABLET AND MOBILE
+   < 992px
 ========================================= */
 
-@media (max-width: 991px) {
-  .th-public-navbar-inner {
-    min-height: 68px;
-  }
-
+@media (max-width: 991.98px) {
   .th-public-nav-center,
   .th-public-actions {
     display: none;
@@ -418,6 +588,8 @@
   .th-public-menu-button {
     display: grid;
   }
+
+  /* Mobile menu closed */
 
   .th-public-mobile-menu {
     display: block;
@@ -434,9 +606,24 @@
       border-color 180ms ease;
   }
 
+  /* Mobile menu open */
+
   .th-public-mobile-menu.th-public-mobile-menu-open {
-    max-height: 520px;
-    padding: 12px 0 18px;
+    max-height: calc(
+      100vh - var(--th-public-nav-height) -
+        var(--th-safe-top, 0px)
+    );
+
+    max-height: calc(
+      100dvh - var(--th-public-nav-height) -
+        var(--th-safe-top, 0px)
+    );
+
+    padding: 12px 0
+      calc(18px + var(--th-safe-bottom, 0px));
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
     visibility: visible;
     opacity: 1;
     border-top: 1px solid var(--th-public-border);
@@ -449,10 +636,13 @@
   }
 
   .th-public-mobile-nav .th-public-nav-link {
-    min-height: 44px;
+    min-height: 46px;
     justify-content: flex-start;
-    padding: 0 12px;
+    padding-inline: 12px;
+    font-size: 14px;
   }
+
+  /* Mobile menu actions */
 
   .th-public-mobile-actions {
     display: flex;
@@ -464,6 +654,7 @@
   }
 
   .th-public-mobile-account {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -473,7 +664,8 @@
   .th-public-mobile-primary,
   .th-public-mobile-login {
     width: 100%;
-    min-height: 42px;
+    min-height: 46px;
+    font-size: 13px;
   }
 
   .th-public-mobile-login {
@@ -481,22 +673,22 @@
     align-items: center;
     justify-content: center;
     color: var(--th-text);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 650;
     text-decoration: none;
+    background: var(--th-surface);
     border: 1px solid var(--th-public-border);
     border-radius: 9px;
-    background: var(--th-surface);
   }
 
   .th-public-mobile-logout {
-    min-height: 41px;
+    min-height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
     color: var(--th-danger);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 650;
     background: var(--th-danger-soft);
     border: 1px solid var(--th-danger-border);
@@ -507,13 +699,49 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
+
+  /* Footer on tablet */
+
+  .th-footer-description,
+  .th-footer-platform-text {
+    max-width: 100%;
+  }
 }
 
 /* =========================================
-   SMALL MOBILE
+   TABLET FOOTER
+   576px - 991px
 ========================================= */
 
-@media (max-width: 575px) {
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .th-public-footer .row {
+    --bs-gutter-x: 20px;
+    --bs-gutter-y: 24px;
+  }
+
+  .th-footer-description {
+    max-width: 460px;
+  }
+
+  .th-footer-platform-text {
+    max-width: 380px;
+  }
+}
+
+/* =========================================
+   PHONES
+   < 576px
+========================================= */
+
+@media (max-width: 575.98px) {
+  .th-public-navbar-inner {
+    gap: 10px;
+  }
+
+  .th-public-brand {
+    gap: 9px;
+  }
+
   .th-public-brand-name {
     font-size: 18px;
   }
@@ -522,21 +750,151 @@
     width: 36px;
     height: 36px;
     min-width: 36px;
+    font-size: 17px;
   }
 
+  /* Main content uses smaller side margins */
+
+  .th-public-main .container,
+  .th-public-main .container-fluid {
+    padding-inline: 12px;
+  }
+
+  .th-public-main .row {
+    --bs-gutter-x: 16px;
+  }
+
+  /* Footer */
+
   .th-public-footer {
-    padding-top: 32px;
+    padding-top: 26px;
+    padding-bottom: calc(
+      16px + var(--th-safe-bottom, 0px)
+    );
+  }
+
+  .th-public-footer .row {
+    --bs-gutter-x: 16px;
+    --bs-gutter-y: 20px;
+  }
+
+  .th-footer-description,
+  .th-footer-platform-text,
+  .th-footer-link {
+    font-size: 13px;
+  }
+
+  .th-footer-description {
+    margin-top: 10px;
+    line-height: 1.65;
+  }
+
+  .th-footer-heading {
+    margin-bottom: 10px;
+  }
+
+  .th-footer-links {
+    gap: 2px;
+  }
+
+  .th-footer-link {
+    display: inline-block;
+    padding: 5px 0;
+  }
+
+  .th-footer-platform-badge {
+    font-size: 11px;
+  }
+
+  .th-footer-divider {
+    margin: 20px 0 14px;
   }
 
   .th-footer-bottom {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: flex-start;
     gap: 7px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+   < 360px
+========================================= */
+
+@media (max-width: 359.98px) {
+  .th-public-brand-name {
+    font-size: 16px;
+  }
+
+  .th-public-brand-mark {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    font-size: 15px;
+  }
+
+  .th-public-menu-button {
+    width: 37px;
+    height: 37px;
+  }
+
+  .th-public-main .container,
+  .th-public-main .container-fluid {
+    padding-inline: 10px;
+  }
+
+  .th-public-main .row {
+    --bs-gutter-x: 12px;
+  }
+
+  .th-public-footer .row {
+    --bs-gutter-x: 12px;
+  }
+
+  .th-footer-description,
+  .th-footer-platform-text {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .th-public-dashboard-btn:hover,
+  .th-public-start-btn:hover {
+    transform: none;
+  }
+
+  .th-public-menu-button {
+    min-width: 40px;
+    min-height: 40px;
   }
 }
 
 /* =========================================
    ACCESSIBILITY
+========================================= */
+
+.th-public-nav-link:focus-visible,
+.th-public-login-btn:focus-visible,
+.th-public-dashboard-btn:focus-visible,
+.th-public-start-btn:focus-visible,
+.th-public-logout-btn:focus-visible,
+.th-public-menu-button:focus-visible,
+.th-public-mobile-login:focus-visible,
+.th-public-mobile-logout:focus-visible,
+.th-footer-link:focus-visible {
+  outline: 2px solid var(--th-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

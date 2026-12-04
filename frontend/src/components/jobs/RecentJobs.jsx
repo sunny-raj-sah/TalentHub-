@@ -45,7 +45,7 @@ useEffect(() => {
 ]);
   return (
     <section className="py-5 bg-white">
-      <div className="container py-lg-4">
+      <div className="container-fluid py-lg-4">
         {/* Section heading */}
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
           <div>

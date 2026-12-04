@@ -7,6 +7,19 @@ const optionalUrl = z
   .url("Please enter a valid URL")
   .or(z.literal(""));
 
+  const optionalDate = z.preprocess(
+  (value) => {
+    if (value === "" || value === null || value === undefined) {
+      return undefined;
+    }
+
+    return value;
+  },
+  z.coerce.date().optional()
+);
+
+
+
 const experienceSchema = z
   .object({
     jobTitle: z.string().trim().max(100).optional(),
@@ -21,12 +34,33 @@ const experienceSchema = z
       ])
       .optional(),
     location: z.string().trim().max(100).optional(),
-    startDate: z.coerce.date().optional(),
-    endDate: z.coerce.date().optional(),
+    startDate: optionalDate,
+    endDate: optionalDate,
     currentlyWorking: z.boolean().optional(),
     description: z.string().trim().max(2000).optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (data) => {
+      if (
+        data.currentlyWorking ||
+        !data.startDate ||
+        !data.endDate
+      ) {
+        return true;
+      }
+
+      return data.endDate >= data.startDate;
+    },
+    {
+      message: "End date cannot be earlier than start date.",
+      path: ["endDate"],
+    }
+  );
+
+ 
+
+ 
 
 const educationSchema = z
   .object({

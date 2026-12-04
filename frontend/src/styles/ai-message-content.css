@@ -1,0 +1,311 @@
+
+/* =========================================
+   TALENTHUB - AI RESPONSE CONTENT
+   Markdown typography and formatting
+========================================= */
+
+.ai-message-content {
+  width: 100%;
+  min-width: 0;
+  color: var(--th-text, #475569);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+.ai-message-content .ai-response-h1,
+.ai-message-content .ai-response-h2,
+.ai-message-content .ai-response-h3 {
+  color: var(--th-heading, #172033);
+  font-family: var(--th-font-heading, inherit);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ai-message-content .ai-response-h1 {
+  margin: 25px 0 13px;
+  font-size: 1.35rem;
+}
+
+.ai-message-content .ai-response-h2 {
+  margin: 23px 0 12px;
+  font-size: 1.15rem;
+}
+
+.ai-message-content .ai-response-h3 {
+  margin: 19px 0 9px;
+  font-size: 1rem;
+}
+
+.ai-message-content > :first-child {
+  margin-top: 0;
+}
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+.ai-message-content .ai-response-paragraph {
+  margin: 0 0 14px;
+  color: var(--th-text, #475569);
+  line-height: 1.8;
+}
+
+.ai-message-content .ai-response-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   EMPHASIS
+========================================= */
+
+.ai-message-content .ai-response-strong {
+  color: var(--th-heading, #172033);
+  font-weight: 700;
+}
+
+.ai-message-content em {
+  color: var(--th-heading, #172033);
+}
+
+.ai-message-content a {
+  color: var(--th-primary, #5368df);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(113, 133, 255, 0.45);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.ai-message-content a:hover {
+  color: var(--th-primary-hover, #465bc9);
+}
+
+/* =========================================
+   LISTS
+========================================= */
+
+.ai-message-content .ai-response-list {
+  margin: 10px 0 17px;
+  padding-left: 25px;
+}
+
+.ai-message-content .ai-response-list li {
+  padding-left: 4px;
+  margin-bottom: 7px;
+  line-height: 1.75;
+}
+
+.ai-message-content .ai-response-list li::marker {
+  color: var(--th-primary, #7185ff);
+  font-weight: 700;
+}
+
+.ai-message-content .ai-response-list li > ul,
+.ai-message-content .ai-response-list li > ol {
+  margin-top: 7px;
+  margin-bottom: 8px;
+}
+
+.ai-message-content .ai-response-list li > p {
+  margin-bottom: 5px;
+}
+
+/* =========================================
+   BLOCKQUOTES / IMPORTANT NOTES
+========================================= */
+
+.ai-message-content .ai-response-quote {
+  margin: 17px 0;
+  padding: 13px 16px;
+  color: var(--th-text, #475569);
+  background: var(--th-primary-soft, #f4f5ff);
+  border-left: 4px solid var(--th-primary, #7185ff);
+  border-radius: 0 9px 9px 0;
+}
+
+.ai-message-content .ai-response-quote > :last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   INLINE CODE
+========================================= */
+
+.ai-message-content .ai-response-inline-code {
+  padding: 3px 6px;
+  color: #b42358;
+  background: #f5f0f4;
+  border: 1px solid #eee5ed;
+  border-radius: 5px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CODE BLOCKS
+========================================= */
+
+.ai-message-content .ai-response-code-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 15px 0 19px;
+  overflow: hidden;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 11px;
+}
+
+.ai-message-content .ai-response-code-wrapper pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 17px;
+  overflow-x: auto;
+  color: #e6edf3;
+  background: transparent;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.81rem;
+  line-height: 1.75;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.ai-message-content .ai-response-code-wrapper pre code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.ai-message-content .ai-response-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 17px 0 20px;
+  overflow-x: auto;
+  border: 1px solid var(--th-border, #e8eaf0);
+  border-radius: 10px;
+  overscroll-behavior-x: contain;
+}
+
+.ai-message-content .ai-response-table {
+  width: 100%;
+  min-width: 440px;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--th-text, #475569);
+  background: var(--th-surface, #ffffff);
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
+.ai-message-content .ai-response-table th {
+  padding: 12px 14px;
+  color: var(--th-heading, #172033);
+  background: var(--th-surface-soft, #f6f7fb);
+  border-bottom: 1px solid var(--th-border, #e8eaf0);
+  font-weight: 700;
+  text-align: left;
+  white-space: normal;
+}
+
+.ai-message-content .ai-response-table td {
+  padding: 11px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--th-border, #e8eaf0);
+  overflow-wrap: anywhere;
+}
+
+.ai-message-content .ai-response-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ai-message-content .ai-response-table tbody tr:nth-child(even) {
+  background: var(--th-surface-soft, #fafbfe);
+}
+
+/* =========================================
+   HORIZONTAL DIVIDER
+========================================= */
+
+.ai-message-content .ai-response-divider {
+  margin: 21px 0;
+  border: 0;
+  border-top: 1px solid var(--th-border, #e8eaf0);
+  opacity: 1;
+}
+
+/* =========================================
+   IMAGES
+========================================= */
+
+.ai-message-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border-radius: 9px;
+}
+
+/* =========================================
+   TASK LISTS (GFM)
+========================================= */
+
+.ai-message-content input[type="checkbox"] {
+  margin-right: 7px;
+  accent-color: var(--th-primary, #7185ff);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .ai-message-content {
+    font-size: 0.85rem;
+    line-height: 1.75;
+  }
+
+  .ai-message-content .ai-response-h1 {
+    font-size: 1.2rem;
+  }
+
+  .ai-message-content .ai-response-h2 {
+    font-size: 1.05rem;
+  }
+
+  .ai-message-content .ai-response-h3 {
+    font-size: 0.95rem;
+  }
+
+  .ai-message-content .ai-response-code-wrapper pre {
+    padding: 13px;
+    font-size: 0.75rem;
+  }
+
+  .ai-message-content .ai-response-table {
+    font-size: 0.77rem;
+  }
+
+  .ai-message-content .ai-response-table th,
+  .ai-message-content .ai-response-table td {
+    padding: 9px 11px;
+  }
+
+  .ai-message-content .ai-response-list {
+    padding-left: 21px;
+  }
+}

@@ -13,6 +13,7 @@ import {
   getFeaturedJobs,
   getRecentJobs,
   getSimilarJobs,
+  getJobSearchSuggestions,
 } from "../controllers/job.controller.js";
 
 import { protect } from "../middleware/auth.middleware.js";
@@ -22,6 +23,7 @@ const router = express.Router();
 
 // Public job discovery.
 router.get("/", getJobs);
+router.get("/suggestions", getJobSearchSuggestions);
 router.get("/featured", getFeaturedJobs);
 router.get("/recent", getRecentJobs);
 router.get("/:id", getJobById);

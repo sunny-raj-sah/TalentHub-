@@ -2,6 +2,34 @@
 
 import api from "./axios";
 
+
+// Serialize array parameters as repeated query parameters.
+// Example: locations=Bangalore&locations=Pune
+const serializeJobParams = (params = {}) => {
+  const searchParams = new URLSearchParams();
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === "") {
+      return;
+    }
+
+    if (Array.isArray(value)) {
+      value.forEach((item) => {
+        if (item !== undefined && item !== null && item !== "") {
+          searchParams.append(key, String(item));
+        }
+      });
+
+      return;
+    }
+
+    searchParams.append(key, String(value));
+  });
+
+  return searchParams.toString();
+};
+
+
 // Create a new job.
 export const createJob = async (jobData) => {
   const response = await api.post("/jobs", jobData);
@@ -44,9 +72,31 @@ export const getRecentJobs = async () => {
   return response.data;
 };
 
-// Fetch jobs with search filters and pagination.
+// // Fetch jobs with search filters and pagination.
+// export const getJobs = async (params = {}) => {
+//   const response = await api.get("/jobs", { params });
+//   return response.data;
+// };
+// Fetch jobs with search filters, multiple locations, and pagination.
 export const getJobs = async (params = {}) => {
-  const response = await api.get("/jobs", { params });
+  const response = await api.get("/jobs", {
+    params,
+    paramsSerializer: {
+      serialize: serializeJobParams,
+    },
+  });
+
+  return response.data;
+};
+
+// Fetch job title and location suggestions.
+export const getJobSearchSuggestions = async (query) => {
+  const response = await api.get("/jobs/suggestions", {
+    params: {
+      q: query,
+    },
+  });
+
   return response.data;
 };
 
